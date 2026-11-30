@@ -100,7 +100,7 @@ This discrepancy remains unresolved. The local file was retained and analyzed us
 | E-005 | Part B SMB CREATE/WRITE correlation | `analysis/part-b/smb-create-write.csv` |
 | E-006 | Analysis commands and reproducibility notes | `commands.md` |
 | E-007 | Per-destination SCM service correlation | `analysis/part-b/scm-service-correlation.csv` |
-| PA-001 | Part A controlled baseline PCAP | `evidence/part-a/baseline.pcap` (local evidence; verify Git tracking before publication) |
+| PA-001 | Part A controlled baseline PCAP | `evidence/part-a/baseline.pcap` (private; excluded from Git) |
 | PA-002 | Part A activity script and recorded output | `evidence/part-a/baseline-activity.sh`; `evidence/part-a/baseline-activity.txt` |
 | PA-003 | Part A evidence notes | `evidence/part-a/README.md` |
 | PA-004 | Part A findings and methodology | `analysis/part-a/findings.md`; `analysis/part-a/methodology.md` |
@@ -555,10 +555,13 @@ This combination can be useful for lateral movement detection. However, the even
 
 ### Recommended Priority: High
 
-**Overall confidence:** Moderate that the observed SMB and SCM activity
-represents coordinated or automated remote activity; low that the
-activity was malicious or unauthorized. The network-only evidence does
-not confirm compromise.
+**Confidence assessment:**
+
+- **High** that the SMB, RPC and SCM operations occurred as decoded in the capture.
+- **Moderate to high** that the combined activity pattern is consistent with remote service execution and lateral movement.
+- **Low** confidence in determining whether the activity was unauthorized. Network-only evidence cannot establish authorization or operator intent, and approved administrative or red-team activity remains a possible explanation.
+
+The capture does not independently confirm endpoint process execution or compromise.
 
 
 The case is recommended for High-priority L2 validation because the capture contains multiple suspicious behaviors:

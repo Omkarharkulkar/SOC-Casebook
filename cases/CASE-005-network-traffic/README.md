@@ -15,7 +15,7 @@ Original PCAP files are stored outside the repository. Only derived observations
 - Dataset: NM-SAMPLE-002 — Multi-Behavior Scenario
 - Assessment: Suspicious remote service execution and lateral movement observed — escalate to L2.
 - Priority: High priority for L2 validation
-- Confidence: Moderate in observed activity pattern; low in malicious intent.
+- Confidence: High in decoded network operations; moderate to high in the remote-execution/lateral-movement pattern; low in determining whether the activity was unauthorized.
 - Confirmed compromise: No.
 - Report: `incident-report.md`
 - Raw PCAP: Retained privately; excluded from Git.
