@@ -3,7 +3,7 @@
 
 SOC Casebook is a hands-on cybersecurity portfolio project focused on security alert triage, investigation, evidence analysis, and incident documentation.
 
-The project simulates selected responsibilities of a Level 1 Security Operations Center (SOC) analyst using real-world security datasets and controlled lab-generated events.
+The project simulates selected responsibilities of a Level 1 Security Operations Center (SOC) analyst using public security datasets, sanitized security artifacts, and controlled lab-generated events.
 
 ## Project Objectives
 
@@ -13,7 +13,7 @@ The project simulates selected responsibilities of a Level 1 Security Operations
 - Investigate phishing indicators and suspicious network traffic.
 - Practice SIEM alert investigation.
 - Document findings, assess severity, and recommend response actions.
-- Develop practical SOC investigation playbooks.
+- Develop practical, case-specific SOC investigation playbooks.
 
 ## Investigation Cases
 
@@ -40,7 +40,7 @@ A lightweight Python-based Linux log collection and analysis module using struct
 Indicator research and enrichment are documented where relevant within individual investigations.
 
 ### 4. SOC Playbooks
-Practical investigation checklists for common security alerts and incidents.
+Case-specific investigation checklists are included with CASE-002 and CASE-004.
 
 ## Tools and Technologies
 
@@ -56,7 +56,7 @@ Tools were selected according to each investigation. Technologies used or evalua
 
 ## Investigation Methodology
 
-Each case will follow a consistent investigation process:
+Investigations follow a consistent process where applicable:
 
 1. Alert identification
 2. Initial triage
@@ -69,9 +69,9 @@ Each case will follow a consistent investigation process:
 
 ## Evidence and Data Sources
 
-Investigations will use public security datasets and controlled lab-generated events.
+Investigations use public security datasets, controlled lab-generated events, and sanitized security artifacts.
 
-Each case will clearly identify its data provenance. No real organizational or personal data will be published.
+Each case identifies its data provenance. Private information and sensitive details are sanitized or excluded from published evidence.
 
 ## Project Status
 
