@@ -1,9 +1,15 @@
-timestamp,timezone,source,observation
-2016-08-10 15:36:45–16:22:27,MDT (UTC-6),Stream HTTP and IIS,Concentrated HTTP activity against the Joomla search component from 40.80.148.42
-2016-08-10 21:56:18.142,UTC,Sysmon Event ID 1,3791.exe executed from the Joomla web directory under NT AUTHORITY\IUSR; parent process cmd.exe
-2016-08-10 21:56:19.251,UTC,Sysmon Event ID 3,3791.exe initiated an outbound connection to 23.22.63.114:3791
-2016-08-10 21:58:23.896,UTC,Sysmon Event ID 1,3791.exe spawned cmd.exe
-2016-08-10 22:06:22.718,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
-2016-08-10 22:08:13.902,UTC,Sysmon Event ID 1,3791.exe spawned another cmd.exe process
-2016-08-10 22:13:48.095,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
-2016-08-10 22:19:11.509,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
+timestamp_utc,source,event,interpretation
+2016-08-10T21:36:45.624Z,Stream HTTP,Selected activity from 40.80.148.42 begins,Automated scanning activity
+2016-08-10T21:45:10Z,IIS,Requests from 23.22.63.114 begin against Joomla administrator endpoint,Separate client activity
+2016-08-10T21:48:10.527Z–21:48:12.730Z,Sysmon EID 3,php-cgi.exe outbound connections to 108.161.187.134:80,Suspicious outbound activity
+2016-08-10T21:52:47.246Z,Stream HTTP,com_extplorer directory listing includes 3791.exe,Executable present before execution
+2016-08-10T21:55:22Z–21:55:33Z,Sysmon EID 1,"php-cgi.exe spawns cmd.exe for echo, dir, ls and ifconfig commands",Application-associated command execution
+2016-08-10T21:56:18.142Z,Sysmon EID 1,3791.exe launched from Joomla web root as NT AUTHORITY\IUSR,Executable execution confirmed
+2016-08-10T21:56:19.251Z,Sysmon EID 3,3791.exe connects to 23.22.63.114:3791,Suspicious outbound connection
+2016-08-10T21:58:23.896Z,Sysmon EID 1,3791.exe spawns cmd.exe,Child command-shell execution
+2016-08-10T22:06:22.718Z,Sysmon EID 3,php-cgi.exe connects to 23.22.63.114:1337,Suspicious outbound connection
+2016-08-10T22:08:13.902Z,Sysmon EID 1,3791.exe spawns another cmd.exe,Further child command-shell execution
+2016-08-10T22:13:48.095Z,Sysmon EID 3,php-cgi.exe connects to 23.22.63.114:1337,Repeated outbound connection
+2016-08-10T22:19:11.509Z,Sysmon EID 3,php-cgi.exe connects to 23.22.63.114:1337,Repeated outbound connection
+2016-08-10T22:21:34Z,IIS,Last request in selected 23.22.63.114 IIS pivot,End of this pivot's observed activity
+2016-08-10T22:22:27.612Z,Stream HTTP,End of selected 40.80.148.42 HTTP activity window,End of selected scan window

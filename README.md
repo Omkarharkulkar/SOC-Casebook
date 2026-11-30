@@ -24,35 +24,33 @@ The project simulates selected responsibilities of a Level 1 Security Operations
 | CASE-003 | Legitimate Administrative Activity | Complete |
 | CASE-004 | Phishing Email Investigation | Complete |
 | CASE-005 | Network Traffic Investigation: Alert Triage | Complete |
-| CASE-006 | SIEM Alert Investigation | Planned |
-| CASE-007 | Linux Privilege and Account Activity | Planned |
-| CASE-008 | Legitimate Linux Administrative Activity | Planned |
+| CASE-006 | SIEM-Style Web Server Compromise Investigation | Complete |
 
 Case verdicts will be based on collected evidence rather than predetermined assumptions.
 
 ## Project Components
 
 ### 1. Security Investigations
-The portfolio covers eight investigations across Linux, Windows, phishing, network traffic, and SIEM alert analysis. CASE-001 through CASE-004 are complete; the remaining cases are planned.
+The portfolio contains six completed investigations across Linux, Windows, phishing, network traffic, and SIEM-style alert analysis. CASE-001 through CASE-006 are complete.
 
 ### 2. MiniSOC
 A lightweight Python-based Linux log collection and analysis module using structured storage and basic detection logic.
 
 ### 3. IOC Enrichment
-Supporting indicator research documented within relevant investigations. Automated enrichment is planned.
+Indicator research and enrichment are documented where relevant within individual investigations.
 
 ### 4. SOC Playbooks
 Practical investigation checklists for common security alerts and incidents.
 
 ## Tools and Technologies
 
-Tools will be selected according to each investigation. Planned technologies include:
+Tools were selected according to each investigation. Technologies used or evaluated include:
 
 - Linux and Python
 - Windows Event Logs (EVTX)
 - Hayabusa
 - Wireshark
-- Splunk (subject to hardware feasibility)
+- Splunk (evaluated for CASE-006 but not deployed due to resource constraints)
 - SQLite
 - Git and GitHub
 
@@ -77,7 +75,7 @@ Each case will clearly identify its data provenance. No real organizational or p
 
 ## Project Status
 
-The repository foundation and CASE-001, CASE-002, and CASE-003 investigations are complete.
+All six investigation cases are complete. Each case documents its scope, evidence sources, analysis, assessment, and relevant limitations.
 
 CASE-001 covers Ubuntu SSH authentication activity and a public SSH honeypot dataset. It includes an incident report, evidence documentation, and a lightweight Python SSH log parser with unit tests.
 
@@ -85,9 +83,15 @@ CASE-002 investigates Windows process creation activity using local Windows Secu
 
 CASE-003 documents controlled Windows administrative activity using local Windows Security Event ID 4688 logs. It includes ground-truth comparison, process timeline analysis, Hayabusa detection review, and documented evidence limitations.
 
-SUPP-001 contains a separate review of a synthetic Windows event-log dataset. It is supplementary training work and is not counted as one of the eight planned investigation cases.
+CASE-004 investigates phishing indicators using a real security notification and a public phishing sample, with private information sanitized before publication.
 
-The remaining investigation cases and supporting MiniSOC components are planned for development.
+CASE-005 documents a controlled DNS/HTTPS baseline and a blind investigation of a public synthetic network capture. Its assessment identifies suspicious remote service execution and lateral movement for L2 validation; malicious intent is not treated as confirmed.
+
+CASE-006 investigates suspicious activity against a Joomla web application using selected IIS, Stream HTTP, and Sysmon telemetry from the public Splunk BOTS v1 dataset. Splunk was evaluated but not installed; the analysis uses Python and exported telemetry. The evidence supports a confirmed web-server compromise, while command-and-control and data exfiltration remain unconfirmed.
+
+SUPP-001 contains a separate review of a synthetic Windows event-log dataset. It is supplementary training work and is not counted among the six investigation cases.
+
+The MiniSOC is a supporting Python component of the portfolio, not a separate investigation case.
 
 
 ## Disclaimer
