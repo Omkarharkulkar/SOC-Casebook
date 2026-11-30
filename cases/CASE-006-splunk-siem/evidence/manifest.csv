@@ -1,0 +1,4 @@
+evidence_id,filename,source,sha256,storage,description
+E-006-01,botsv1.iis.csv.gz,BOTS v1 public dataset,d9b319a6a379ebe9c69968a44cbce3efcf8f561172107433930a17f6311f715b,Private local storage,Selected IIS web-server telemetry export
+E-006-02,botsv1.stream-http.csv.gz,BOTS v1 public dataset,9a068751de9162c1a043f1b13f458263e67f4a9cacb2931169f890dbb020ee4a,Private local storage,Selected Stream HTTP telemetry export
+E-006-03,botsv1.sysmon.csv.gz,BOTS v1 public dataset,f563fd82689e2efb62f879ba2e2a975279452bed504371ec7fdeaa71e032d4ae,Private local storage,Sysmon operational telemetry export

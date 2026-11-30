@@ -1,0 +1,121 @@
+
+=== IIS ===
+Records: 22615
+Time range: 2016-08-10 15:16:55.000 MDT to 2016-08-24 10:37:13.000 MDT
+
+method
+     15598  POST
+      7004  GET
+         5  OPTIONS
+         1  XKUYNM
+         1  PROPFIND
+         1  DEBUG
+         1  ACUNETIX
+         1  TRACE
+         1  TRACK
+
+status
+     11488  303
+      7413  200
+      2119  404
+      1523  500
+        26  403
+        18  301
+        15  304
+         8  405
+         1  416
+         1  501
+
+client_ip
+     20967  40.80.148.42
+      1430  23.22.63.114
+       214  192.168.2.50
+         1  185.93.185.10
+         1  137.226.113.4
+
+uri
+     16871  /joomla/index.php/component/search/
+      1271  /joomla/administrator/index.php
+       803  /joomla/index.php
+       643  /
+       536  /joomla/index.php/component/mailto/
+       194  /joomla/agent.php
+        18  /joomla/media/jui/js/bootstrap.min.js
+        18  /joomla/media/jui/js/jquery-migrate.min.js
+        18  /joomla/media/jui/js/jquery-noconflict.js
+        13  /joomla/images/imnotbatman.jpg
+
+=== STREAM:HTTP ===
+Records: 39010
+Malformed JSON: 418
+Time range: 2016-07-31 18:01:01.929 MDT to 2016-08-28 17:54:58.348 MDT
+
+site
+     22118  imreallynotbatman.com
+     11186  ssw.live.com
+      1171  cdn.content.prod.cms.msn.com
+       807  ctldl.windowsupdate.com
+       399  tile-service.weather.microsoft.com
+       374  update.joomla.org
+       209  192.168.250.70
+       201  ocsp.msocsp.com
+       197  71.39.18.126
+       195  fonts.googleapis.com
+
+http_method
+     26752  POST
+     11192  GET
+       407  HEAD
+         8  ['POST', 'POST']
+         5  OPTIONS
+         1  PROPFIND
+         1  TRACE
+         1  CONNECT
+
+status
+     21908  200
+     11440  303
+      2456  404
+      1520  500
+       832  304
+       272  400
+        51  403
+        19  301
+        11  302
+         8  405
+
+src_ip
+     20997  40.80.148.42
+      1430  23.22.63.114
+       818  192.168.2.50
+       265  192.168.250.100
+       210  169.229.3.91
+       196  38.130.201.245
+       180  45.33.5.165
+       175  192.168.225.111
+        71  192.168.229.203
+        59  192.168.225.96
+
+dest_ip
+     22640  192.168.250.70
+      4766  134.170.104.154
+      3392  134.170.111.154
+      1800  207.46.7.252
+      1228  207.46.101.29
+       966  69.192.167.227
+       374  108.161.187.134
+       340  192.168.250.20
+       222  23.63.227.128
+       211  104.89.246.147
+
+uri_path
+     16667  /joomla/index.php/component/search/
+     11186  /UploadData.aspx
+      1283  /
+      1269  /joomla/administrator/index.php
+      1171  /singletile/summary/alias/experiencebyname/today
+       803  /joomla/index.php
+       583  /msdownload/update/v3/static/trustedr/en/disallowedcertstl.cab
+       494  /joomla/index.php/component/mailto/
+       399  /en-US/livetile/preinstall
+       224  /msdownload/update/v3/static/trustedr/en/pinrulesstl.cab

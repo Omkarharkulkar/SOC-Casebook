@@ -1,0 +1,9 @@
+timestamp,timezone,source,observation
+2016-08-10 15:36:45–16:22:27,MDT (UTC-6),Stream HTTP and IIS,Concentrated HTTP activity against the Joomla search component from 40.80.148.42
+2016-08-10 21:56:18.142,UTC,Sysmon Event ID 1,3791.exe executed from the Joomla web directory under NT AUTHORITY\IUSR; parent process cmd.exe
+2016-08-10 21:56:19.251,UTC,Sysmon Event ID 3,3791.exe initiated an outbound connection to 23.22.63.114:3791
+2016-08-10 21:58:23.896,UTC,Sysmon Event ID 1,3791.exe spawned cmd.exe
+2016-08-10 22:06:22.718,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
+2016-08-10 22:08:13.902,UTC,Sysmon Event ID 1,3791.exe spawned another cmd.exe process
+2016-08-10 22:13:48.095,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
+2016-08-10 22:19:11.509,UTC,Sysmon Event ID 3,php-cgi.exe initiated an outbound connection to 23.22.63.114:1337
