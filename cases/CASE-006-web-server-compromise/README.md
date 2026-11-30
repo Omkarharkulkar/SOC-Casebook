@@ -42,7 +42,7 @@ for a reliable deployment. No Splunk deployment or SPL queries are claimed.
 2. `23.22.63.114` generated 1,430 IIS requests, including activity against
    the administrator endpoint and `agent.php`.
 3. A `com_extplorer` directory listing exposed `3791.exe` in the web root.
-4. Sysmon confirmed execution of `3791.exe` under `NT AUTHORITY\\IUSR`,
+4. Sysmon confirmed execution of `3791.exe` under `NT AUTHORITY\IUSR`,
    followed by further command-shell activity.
 5. `php-cgi.exe` and `3791.exe` initiated suspicious outbound connections.
 
