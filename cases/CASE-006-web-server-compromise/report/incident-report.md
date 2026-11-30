@@ -1,6 +1,6 @@
 # CASE-006: SIEM-Style Web Server Compromise Investigation
 
-> The directory name `CASE-006-splunk-siem` is retained for continuity.
+> The directory name `CASE-006-web-server-compromise` is retained for continuity.
 > Splunk was assessed but not installed or used. This case is a SIEM-style
 > investigation using selected BOTS v1 exported telemetry.
 

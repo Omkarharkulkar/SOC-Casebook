@@ -142,7 +142,7 @@ def sysmon_pivots(data, out):
                         "user": data_fields.get("User", ""),
                         "process_id": data_fields.get("ProcessId", ""),
                         "parent_process_id": data_fields.get("ParentProcessId", ""),
-                        "sha256": data_fields.get("Hashes", ""),
+                        "hashes": data_fields.get("Hashes", ""),
                     })
 
             if event_id == "3":
@@ -169,7 +169,7 @@ def sysmon_pivots(data, out):
     write_csv(out / "sysmon-process-pivot.csv", processes,
               ["time_utc", "computer", "image", "parent_image",
                "command_line", "user", "process_id",
-               "parent_process_id", "sha256"])
+               "parent_process_id", "hashes"])
     write_csv(out / "sysmon-network-pivot.csv", networks,
               ["time_utc", "computer", "image", "user", "initiated",
                "source_ip", "source_port", "destination_ip",
