@@ -58,6 +58,22 @@ Detailed service names, binary paths and response statuses were examined using v
 
 The extracted service definitions included `WinHostSvc` and `WinUpdateSvc`. Service creation and start responses included both successful results and `WERR_SERVICE_REQUEST_TIMEOUT`.
 
+## SCM service correlation CSV
+
+The file `analysis/part-b/scm-service-correlation.csv` was compiled
+manually from verbose TShark packet dissection output (`tshark -V`).
+The decoded service-control request and response details were reviewed
+to record the destination, wave, service name, binary path, and
+service-creation and service-start response statuses.
+
+The operation sequence and packet relationships were cross-checked
+against `analysis/part-b/scm-operations.csv`, using TCP stream and
+DCE/RPC call ID to correlate requests and responses.
+
+This CSV is a manually compiled analysis artifact, not the direct output
+of a single TShark CSV-export command. The commands and packet evidence
+supporting the extraction are documented above.
+
 ## DNS resolution of the SMB server name
 
 `tshark -r ~/case005-private/netmetria-multi-behavior-scenario.pcap -Y 'dns.qry.name == "files.arden.local" && dns.flags.response == 1' -T fields -E header=y -E separator=, -e frame.number -e dns.a -e dns.aaaa`

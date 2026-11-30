@@ -6,11 +6,9 @@
 - **Part B:** Blind investigation of a public synthetic network capture — report completed.
 
 Part B uses a simulated analyst alert prompt. The dataset is
-NetMetria-generated post-compromise scenario traffic. Conclusions will
-be evidence-supported hypotheses; public ground truth is unavailable.
+NetMetria-generated post-compromise scenario traffic. Conclusions are evidence-supported hypotheses; public ground truth is unavailable.
 
-Original PCAP files are stored outside the repository. Only derived
-observations, documentation, and defanged indicators will be published.
+Original PCAP files are stored outside the repository. Only derived observations, documentation, and defanged indicators are included in the repository.
 
 ## Part B — Investigation Status
 

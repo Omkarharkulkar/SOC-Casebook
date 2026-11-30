@@ -15,7 +15,7 @@
 | Assessment | Suspicious remote service execution and lateral movement observed — escalate to L2 for validation |
 | Analyst | Omkar Harkulkar |
 
-## Case Summary
+### Executive Summary
 
 This investigation analyzed a network capture containing DNS, HTTP, TLS, SMB2 and DCE/RPC traffic. Routine connectivity and update-related activity was observed alongside suspicious internal SMB file operations and remote Service Control Manager activity.
 
@@ -91,15 +91,25 @@ This discrepancy remains unresolved. The local file was retained and analyzed us
 
 ### 3.4 Evidence References
 
-- **E-001:** Original Part B network capture, retained outside Git.
-- **E-002:** Dataset source and evidence-handling documentation.
-- **E-003:** DNS observations.
-- **E-004:** SCM operation analysis.
-- **E-005:** SMB CREATE/WRITE correlation.
-- **E-006:** Analysis commands and reproducibility notes.
-- **E-007:** Per-destination SCM service correlation evidence.
+| Evidence ID | Description | Repository path / location |
+|---|---|---|
+| E-001 | Original Part B PCAP | `~/case005-private/netmetria-multi-behavior-scenario.pcap` (private; excluded from Git) |
+| E-002 | Part B dataset acquisition and handling notes | `evidence/part-b/README.md`; `analysis/part-b/source-register.md` |
+| E-003 | Part A DNS response timing and answer observations | `analysis/part-a/dns-observations.csv` |
+| E-004 | Part B SCM operation extraction | `analysis/part-b/scm-operations.csv` |
+| E-005 | Part B SMB CREATE/WRITE correlation | `analysis/part-b/smb-create-write.csv` |
+| E-006 | Analysis commands and reproducibility notes | `commands.md` |
+| E-007 | Per-destination SCM service correlation | `analysis/part-b/scm-service-correlation.csv` |
+| PA-001 | Part A controlled baseline PCAP | `evidence/part-a/baseline.pcap` (local evidence; verify Git tracking before publication) |
+| PA-002 | Part A activity script and recorded output | `evidence/part-a/baseline-activity.sh`; `evidence/part-a/baseline-activity.txt` |
+| PA-003 | Part A evidence notes | `evidence/part-a/README.md` |
+| PA-004 | Part A findings and methodology | `analysis/part-a/findings.md`; `analysis/part-a/methodology.md` |
 
-Part A baseline observations are maintained separately under `evidence/part-a/`. The original Part B PCAP is not included in the public repository..
+**E-003 clarification:** E-003 is the Part A DNS observations CSV, not a
+separate Part B DNS export. Part B DNS findings were derived from E-001
+using the commands documented under E-006.
+
+Part A baseline observations are maintained separately under `evidence/part-a/`. The original Part B PCAP is not included in the public repository.
 
 ### 3.5 Host References
 
@@ -450,20 +460,20 @@ A file-to-service execution chain has not been confirmed.
 
 ## 8. Event Timeline
 
-All timestamps are in IST (UTC+05:30).
+All timestamps are shown in IST (UTC+05:30) and UTC.
 
-| Time (IST) | Activity | Scope / observation |
-|---|---|---|
-| 19:36:31 | `srvsvc` named-pipe activity | Five destinations; exact operation unknown |
-| 19:40:37 | `svcctl` manager-open operations | Five destinations |
-| 19:42:41.224455 | `q4-summary.bin` SMB CREATE/WRITE burst | Five destinations |
-| 19:47:24 | `srvsvc` named-pipe activity | Six destinations; exact operation unknown |
-| 19:49:10 | Additional `srvsvc` activity | Six destinations; exact operation unknown |
-| 19:51:30 | `samr` named-pipe activity | Six destinations; exact operation unknown |
-| 19:55:33 | `svcctl` manager-open operations | Six destinations |
-| 19:57:48.184343–19:57:48.223477 | First SCM wave: manager open, service creation and start | Six destinations; `WinHostSvc`; creation successful, start returned timeout |
-| 20:00:14.583870 | Second `q4-summary.bin` SMB CREATE/WRITE burst | Six destinations |
-| 20:02:07.642655–20:02:07.682293 | Second SCM wave: manager open, service creation and start | Six destinations; `WinUpdateSvc`; creation and start returned success |
+| Time (IST) | Time (UTC) | Activity | Scope / observation |
+|---|---|---|---|
+| 19:36:31 | 14:06:31 | `srvsvc` named-pipe activity | Five destinations; exact operation unknown |
+| 19:40:37 | 14:10:37 | `svcctl` manager-open operations | Five destinations |
+| 19:42:41.224455 | 14:12:41.224455 | `q4-summary.bin` SMB CREATE/WRITE burst | Five destinations |
+| 19:47:24 | 14:17:24 | `srvsvc` named-pipe activity | Six destinations; exact operation unknown |
+| 19:49:10 | 14:19:10 | Additional `srvsvc` activity | Six destinations; exact operation unknown |
+| 19:51:30 | 14:21:30 | `samr` named-pipe activity | Six destinations; exact operation unknown |
+| 19:55:33 | 14:25:33 | `svcctl` manager-open operations | Six destinations |
+| 19:57:48.184343–19:57:48.223477 | 14:27:48.184343–14:27:48.223477 | First SCM wave: manager open, service creation and start | Six destinations; `WinHostSvc`; creation successful, start returned timeout |
+| 20:00:14.583870 | 14:30:14.583870 | Second `q4-summary.bin` SMB CREATE/WRITE burst | Six destinations |
+| 20:02:07.642655–20:02:07.682293 | 14:32:07.642655–14:32:07.682293 | Second SCM wave: manager open, service creation and start | Six destinations; `WinUpdateSvc`; creation and start returned success |
 
 The timeline shows repeated SMB and remote service-control activity across the same destination group. The two complete SCM waves are approximately four minutes apart.
 
@@ -544,6 +554,12 @@ This combination can be useful for lateral movement detection. However, the even
 ## 11. Severity and Escalation Decision
 
 ### Recommended Priority: High
+
+**Overall confidence:** Moderate that the observed SMB and SCM activity
+represents coordinated or automated remote activity; low that the
+activity was malicious or unauthorized. The network-only evidence does
+not confirm compromise.
+
 
 The case is recommended for High-priority L2 validation because the capture contains multiple suspicious behaviors:
 
