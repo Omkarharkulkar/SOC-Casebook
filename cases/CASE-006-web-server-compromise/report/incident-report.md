@@ -1,5 +1,8 @@
 # CASE-006: SIEM-Style Web Server Compromise Investigation
 
+**Analyst:** Omkar Harkulkar
+**Severity:** High
+
 > Splunk was assessed but not installed or used. This case is a SIEM-style
 > investigation using selected BOTS v1 exported telemetry.
 
@@ -66,6 +69,25 @@ The analysis included:
 - Correlating web activity with host-level process and network telemetry.
 - Reviewing process ancestry, executable paths, user context and outbound
   connection direction.
+
+## Sysmon Event Volume
+
+The selected Sysmon export contains 830,389 events across the six
+event IDs represented in the analysis. The 10 August 2016 subset
+contains 122,302 events.
+
+| Sysmon Event ID | Event type | Entire export | 10 August 2016 |
+|---|---|---:|---:|
+| 1 | Process creation | 767 | 388 |
+| 2 | File creation time changed | 1,434 | 254 |
+| 3 | Network connection | 659,112 | 62,406 |
+| 5 | Process terminated | 684 | 357 |
+| 6 | Driver loaded | 18 | 8 |
+| 7 | Image loaded | 168,374 | 59,189 |
+| **Total** | | **830,389** | **122,302** |
+
+These are event-record counts, not unique process counts or malicious-event
+counts. The 10 August subset includes all hosts in the selected export.
 
 ## Findings
 
@@ -195,6 +217,9 @@ only after scanning had ended.
 
 ## ATT&CK Technique Candidates
 
+Technique IDs checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+
+
 These mappings describe observed behavior or investigative hypotheses;
 they are not proof of a specific exploit or actor.
 
@@ -307,3 +332,15 @@ communications were also observed.
 
 **Final verdict: Confirmed web-server compromise — High priority, escalate
 for incident response.**
+
+
+## References
+
+- **Dataset:** Splunk Boss of the SOC (BOTS) v1, selected CSV-by-sourcetype
+  exports. Source location and CC0 licence information are documented in
+  [`evidence/source-register.md`](../evidence/source-register.md).
+- **MITRE ATT&CK:** Enterprise knowledge base,
+  [MITRE ATT&CK](https://attack.mitre.org/). Technique IDs checked against
+  Enterprise v20.1 on 1 December 2026.
+- **Analysis tools:** Python 3 and Linux command-line utilities.
+- **Host telemetry:** Windows Sysmon events supplied in the BOTS v1 dataset.

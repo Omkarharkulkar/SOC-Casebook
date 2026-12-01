@@ -63,7 +63,8 @@ undetermined.
 - `analysis/targeted-analysis.md` — targeted HTTP and Sysmon findings.
 - `analysis/findings.md` — finding summary and evidence assessment.
 - `analysis/timeline.csv` — selected UTC event timeline.
-- `report/incident-report.md` — final incident report.
+- [Incident report](report/incident-report.md) — final incident report.
+- [PB-006 Web-server compromise playbook](../../playbooks/PB-006-web-server-compromise.md) — L1 investigation workflow.
 
 ## Final Assessment
 
