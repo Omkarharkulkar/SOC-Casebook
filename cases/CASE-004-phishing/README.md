@@ -1,74 +1,40 @@
-# CASE-004 — Phishing Email Investigation
+# CASE-004 — Email Authenticity and Phishing Investigation
 
-**Status:** Complete
-**Focus:** Email authenticity, security notification analysis, and phishing triage
-**Severity:** Informational for Part A
+**Status:** Completed
+**Analyst:** Omkar Harkulkar
 
-## Objective
+## Investigation results
 
-Investigate a security notification received by an account holder. Assess whether the email is authentic and whether the reported account activity was recognized.
+This case contains two separate email investigations:
 
-## Investigation
+- **Part A — Google security notification:** Authentic Google notification, High confidence. The account holder recognized the reported Microsoft authorization. Severity: Informational.
+- **Part B — Public phishing sample:** High-confidence phishing attempt impersonating a Brazilian traffic authority. Severity: Medium for potential production impact. No victim interaction or compromise established.
 
-### Part A — Legitimate Security Notification
+The two investigations are independent and have separate findings and dispositions.
 
-Analyze a Google Account security alert using its email headers, authentication results, sender infrastructure, URLs, and message content.
+## Incident report
 
-The investigation has two stages:
+See [incident-report.md](incident-report.md) for the consolidated investigation, timeline, evidence register, findings, impact assessment, limitations and conclusions.
 
-1. **Email-only assessment:** Assess the notification's authenticity without assuming the underlying account activity was legitimate.
-2. **Account activity review:** Record the user's subsequent confirmation that the Microsoft apps and services authorization was recognized.
+## Analysis artifacts
 
-The user's confirmation is not independent forensic verification.
-
-**Part A result:** The available email evidence strongly supports an authentic Google notification. The user recognized the reported authorization. No evidence of unauthorized access was identified during this review.
-
-See `part-a-report.md` and `analysis/part-a-log-assessment.md`.
-
-### Part B — Phishing Email Investigation
-
-Completed offline investigation of a public phishing sample impersonating a Brazilian traffic authority. The sample contained a fraudulent traffic-violation lure, urgency, and a deceptive URL. The destination was not visited and attachments were not executed. No recipient interaction or compromise was established.
-
-## Evidence Handling
-
-The original email is retained outside the repository. Only the sanitized derivative is included in the evidence directory.
-
-See `evidence/README-part-a.md` for sanitization and integrity details.
-
-## Scope and Limitations
-
-This case assesses the available email evidence and the user's account-activity confirmation. It does not establish that the account was independently forensically examined or that every possible account compromise scenario was ruled out.
-
----
-
-## CASE-004 Part B — Phishing Email Investigation
-
-Analyzed a public phishing email impersonating a Brazilian traffic authority.
-
-**Verdict:** Phishing — government impersonation
-**Severity:** Medium
-**Confidence:** High
-
-The investigation examined sender information, email authentication, SMTP routing, message content, social-engineering techniques, and the destination hostname.
-
-The email used a fabricated traffic violation, licence suspension threats, a deadline, and a deceptive link to pressure the recipient.
-
-Analysis was performed offline. The destination was not visited and attachments were not executed.
-
-### Artifacts
-
-- `part-b-report.md` — Investigation findings
-- `part-b-indicators.csv` — Defanged indicators
-- `enrichment-results.csv` — Passive enrichment results
-- `analysis/analyze_email.py` — Offline email analysis script
-- `analysis/part-b-analysis.json` — Structured analysis output
+- `analysis/analyze_email.py` — Offline email analyzer
+- `analysis/part-b-analysis.json` — Structured Part B analysis
+- `analysis/part-b-indicators.csv` — Defanged indicators
+- `analysis/enrichment-results.csv` — Passive enrichment records
+- `analysis/header-analysis.csv` — Header analysis
+- `analysis/indicator-inventory.csv` — Indicator inventory
 - `analysis/tests/test_analyze_email.py` — Analyzer tests
-- `evidence/part-b/README.md` — Source and evidence documentation
+- `analysis/part-a-log-assessment.md` — Pointer to the canonical report and Part A technical notes
 
-### Dataset Attribution
+## Evidence
 
-Source: [Phishing Pot](https://github.com/rf-peixoto/phishing_pot)
+- `evidence/README-part-a.md` — Part A provenance, sanitization and integrity
+- `evidence/part-b/README.md` — Part B source, provenance and reproducibility
+- `evidence/control-google-security-alert-sanitized.eml` — Sanitized Part A email
 
-Dataset commit: `78be141545ed9e56eefb857808ac78e83eb81b81`
+Original emails are retained outside the repository.
 
-The source dataset is documented as CC BY-NC 4.0. The original email is retained outside this repository.
+## Playbook
+
+See [Phishing Email Triage — Quick Playbook](../../playbooks/phishing-triage.md).
