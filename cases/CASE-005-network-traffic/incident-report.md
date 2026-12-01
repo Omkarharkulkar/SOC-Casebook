@@ -678,3 +678,8 @@ The available network evidence does not establish authorization, operator identi
   - T1036.004 — Masquerade Task or Service.
 
 The ATT&CK mappings are candidate classifications based on the observed evidence and should be validated against endpoint telemetry before being treated as confirmed techniques.
+
+
+## Related Playbook
+
+[PB-005: Remote Service Execution over SMB](../../playbooks/PB-005-remote-service-execution-smb.md)

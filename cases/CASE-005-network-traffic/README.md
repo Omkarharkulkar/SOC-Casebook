@@ -24,3 +24,8 @@ Original PCAP files are stored outside the repository. Only derived observations
 
 See the consolidated incident report for evidence, methodology, limitations,
 and recommendations. Case is **Complete**.
+
+
+## Related Playbook
+
+[PB-005: Remote Service Execution over SMB](../../playbooks/PB-005-remote-service-execution-smb.md)
