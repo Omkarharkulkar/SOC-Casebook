@@ -105,3 +105,8 @@ Following the original `case-003-complete` milestone, the investigation was upda
 - Kept the original EVTX export private and excluded it from Git.
 
 The original `case-003-complete` tag remains unchanged. This revision represents additional analysis and documentation, not a replacement of the original historical milestone.
+
+
+## Related Playbook
+
+[PB-003: Benign Admin Discovery and False-Positive Closure](../../playbooks/PB-003-benign-admin-discovery.md)

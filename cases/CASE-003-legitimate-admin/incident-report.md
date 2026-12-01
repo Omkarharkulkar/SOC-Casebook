@@ -297,3 +297,8 @@ This case demonstrates how ordinary Windows administrative commands appear in Se
 The ground-truth comparison helped separate the seven planned commands and their related child process from five concurrent background events. It also showed why detections need to be reviewed in context.
 
 The evidence supports the recorded administrative activity but does not establish malicious activity or compromise. The background events remain a documented limitation rather than being assigned an unsupported verdict.
+
+
+## Related Playbook
+
+[PB-003: Benign Admin Discovery and False-Positive Closure](../../playbooks/PB-003-benign-admin-discovery.md)
