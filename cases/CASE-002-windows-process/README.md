@@ -60,7 +60,7 @@ The detection matched Sysmon Event ID 1, Record ID 16513.
 | `analysis/rerun-2026-11-15/log-metrics.csv` | Dated re-analysis metrics |
 | `analysis/rerun-2026-11-15/run-notes.txt` | Re-analysis tool and rule provenance |
 | `analysis/rerun-2026-11-15/SHA256SUMS` | Dated re-analysis integrity manifest |
-| `playbooks/ftp-process-investigation.md` | SOC L1 investigation checklist |
+| `../../playbooks/ftp-process-investigation.md` | SOC L1 investigation checklist |
 
 The original EVTX sample and raw re-analysis timeline are not included in the public repository.
 

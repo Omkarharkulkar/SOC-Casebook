@@ -197,6 +197,8 @@ The detection rule includes references to:
 - T1059 — Command and Scripting Interpreter (Execution)
 - T1202 — Indirect Command Execution (Stealth)
 
+Technique IDs checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+
 These are mappings included in the detection rule. They provide technique context but do not independently establish that a specific adversary procedure occurred in this sample.
 
 ## 7. Impact Assessment
@@ -258,7 +260,7 @@ For a production alert with similar characteristics, a SOC analyst should:
 
 The investigation checklist is documented in:
 
-`playbooks/ftp-process-investigation.md`
+`../../playbooks/ftp-process-investigation.md`
 
 ## 10. Detection Improvements
 
