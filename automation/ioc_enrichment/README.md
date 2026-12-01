@@ -17,7 +17,9 @@ Set VIRUSTOTAL_API_KEY in your local environment, then run:
 
     python3 automation/ioc_enrichment/ioc_enricher.py iocs.txt
 
-The default JSON output is ioc-enrichment.json.\n\nThe VirusTotal provider caches successful lookups in memory during each run. HTTP 429 and selected server errors (500, 502, 503, 504) receive up to two retries, respecting Retry-After when supplied.
+The default JSON output is ioc-enrichment.json.
+
+The VirusTotal provider caches successful lookups in memory during each run. HTTP 429 and selected server errors (500, 502, 503, 504) receive up to two retries, respecting Retry-After when supplied.
 
 Without an API key, the tool validates and normalizes indicators without live requests.
 
