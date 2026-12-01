@@ -1,9 +1,9 @@
 # Windows Firewall Event Analyzer
 
-Reviews Windows Filtering Platform Security events 5156 (connection permitted), 5157 (connection blocked), and 5158 (local port bind).
-Extracts application, direction, source and destination endpoints, protocol, filter and layer IDs, and event context when available.
-Preserves original event data and flags matching events for analyst review.
+Reviews Windows Firewall events 4946, 4947, 4948, 5156, and 5157.
+Extracts rule, application, direction, source and destination addresses, ports, protocol, timestamp, and computer when available.
+Preserves original events and flags matching records for analyst review.
 
-A permitted or blocked connection is not, by itself, evidence of malicious activity. Review the application, endpoints, direction, and surrounding events.
+Analyst considerations: correlate connection events with process, DNS, and authentication evidence. Review rule changes against approved administrative activity.
 
-Limitations: accepts normalized event dictionaries; it does not parse raw EVTX files or independently determine whether a connection is malicious.
+Limitations: accepts normalized event dictionaries, does not parse raw EVTX, and does not independently determine whether traffic is malicious.

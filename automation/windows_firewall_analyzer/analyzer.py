@@ -1,19 +1,10 @@
-EVENTS = {
+FIREWALL_EVENTS = {
+    4946: "Firewall rule added",
+    4947: "Firewall rule modified",
+    4948: "Firewall rule deleted",
     5156: "Connection permitted",
     5157: "Connection blocked",
-    5158: "Local port bind",
 }
-
-
-def _get(data, *names):
-    if not isinstance(data, dict):
-        return None
-    normalized = {str(key).lower().replace("_", "").replace(" ", ""): value for key, value in data.items()}
-    for name in names:
-        value = normalized.get(name.lower().replace("_", "").replace(" ", ""))
-        if value is not None:
-            return value
-    return None
 
 
 def analyze_firewall_events(events):
@@ -21,19 +12,14 @@ def analyze_firewall_events(events):
         raise ValueError("events must be a list")
 
     results = []
+
     for event in events:
         if not isinstance(event, dict):
             raise ValueError("each event must be a dictionary")
 
         event_id = event.get("event_id", event.get("EventID"))
-        if isinstance(event_id, bool):
-            continue
-        try:
-            event_id = int(event_id)
-        except (TypeError, ValueError):
-            continue
 
-        if event_id not in EVENTS:
+        if isinstance(event_id, bool) or event_id not in FIREWALL_EVENTS:
             continue
 
         data = event.get("event_data", event.get("EventData", {}))
@@ -42,20 +28,20 @@ def analyze_firewall_events(events):
 
         results.append({
             "event_id": event_id,
-            "activity": EVENTS[event_id],
+            "activity": FIREWALL_EVENTS[event_id],
             "timestamp": event.get("timestamp"),
             "computer": event.get("computer"),
-            "application": _get(data, "Application", "ApplicationName"),
-            "direction": _get(data, "Direction"),
-            "source_address": _get(data, "SourceAddress"),
-            "source_port": _get(data, "SourcePort"),
-            "destination_address": _get(data, "DestAddress", "DestinationAddress"),
-            "destination_port": _get(data, "DestPort", "DestinationPort"),
-            "protocol": _get(data, "Protocol"),
-            "filter_id": _get(data, "FilterRTID"),
-            "layer_id": _get(data, "LayerRTID"),
-            "analyst_note": "Review the connection context, application, endpoints, and related events.",
+            "rule_name": data.get("RuleName"),
+            "application": data.get("Application"),
+            "direction": data.get("Direction"),
+            "source_address": data.get("SourceAddress"),
+            "source_port": data.get("SourcePort"),
+            "destination_address": data.get("DestAddress"),
+            "destination_port": data.get("DestPort"),
+            "protocol": data.get("Protocol"),
+            "user": data.get("User"),
             "review_required": True,
+            "analyst_note": "Review firewall rule changes or connection activity in context.",
             "original_event": event,
         })
 
