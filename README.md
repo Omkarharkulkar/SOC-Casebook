@@ -34,10 +34,14 @@ Case verdicts will be based on collected evidence rather than predetermined assu
 The portfolio contains six completed investigations across Linux, Windows, phishing, network traffic, and SIEM-style alert analysis. CASE-001 through CASE-006 are complete.
 
 ### 2. MiniSOC
-A lightweight Python SSH log parser with 16 unit tests. Additional collection, detection, and storage components are planned.
+A lightweight Python SSH log parser with 16 unit tests. It is a supporting portfolio component, not a full SOC platform.
 
-### 3. IOC Enrichment
-Indicator research and enrichment are documented where relevant within individual investigations.
+### 3. Case-Related Automation
+Two reusable Python tools support investigation tasks:
+- **Windows Process Analyzer:** Analyses selected Windows Event ID 4688 process-creation records.
+- **IOC Enrichment:** Normalizes indicators and supports optional passive VirusTotal lookups.
+
+Case-specific analysis scripts are maintained within their respective case directories.
 
 ### 4. SOC Playbooks
 Case-specific investigation checklists are included with CASE-002 and CASE-004.
