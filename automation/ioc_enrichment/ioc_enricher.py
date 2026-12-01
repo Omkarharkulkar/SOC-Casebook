@@ -67,13 +67,19 @@ class VirusTotal:
 
     BASE = "https://www.virustotal.com/api/v3"
 
-    def __init__(self, api_key, timeout=15):
+    def __init__(self, api_key, timeout=15, retries=2):
         if not api_key:
             raise ValueError("VIRUSTOTAL_API_KEY is not configured")
         self.api_key = api_key
         self.timeout = timeout
+        self.retries = retries
+        self.cache = {}
 
     def lookup(self, kind, value):
+        cache_key = (kind, value)
+        if cache_key in self.cache:
+            return dict(self.cache[cache_key])
+
         if kind == "ip":
             path = f"ip_addresses/{value}"
         elif kind == "domain":
@@ -90,8 +96,20 @@ class VirusTotal:
             f"{self.BASE}/{path}",
             headers={"x-apikey": self.api_key, "Accept": "application/json"}
         )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            data = json.loads(response.read().decode("utf-8"))
+        for attempt in range(self.retries + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (429, 500, 502, 503, 504) or attempt >= self.retries:
+                    raise
+                retry_after = exc.headers.get("Retry-After", "")
+                try:
+                    wait = min(float(retry_after), 30)
+                except (TypeError, ValueError):
+                    wait = min(2 ** attempt, 30)
+                time.sleep(wait)
 
         attrs = data.get("data", {}).get("attributes", {})
         stats = attrs.get("last_analysis_stats", {})
@@ -107,7 +125,7 @@ class VirusTotal:
         else:
             verdict = "unknown"
 
-        return {
+        result = {
             "verdict": verdict,
             "malicious": malicious,
             "suspicious": suspicious,
@@ -116,6 +134,8 @@ class VirusTotal:
             "reputation": attrs.get("reputation"),
             "last_analysis_date": attrs.get("last_analysis_date"),
         }
+        self.cache[cache_key] = result
+        return dict(result)
 
 
 def enrich(value, provider=None):

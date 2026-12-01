@@ -50,3 +50,47 @@ class TestIOCEnrichment(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestVirusTotalReliability(unittest.TestCase):
+    def make_response(self):
+        import json
+        from unittest.mock import MagicMock
+
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = json.dumps({
+            "data": {"attributes": {
+                "last_analysis_stats": {"malicious": 0, "suspicious": 0}
+            }}
+        }).encode()
+        return response
+
+    def test_duplicate_lookup_uses_cache(self):
+        from unittest.mock import patch
+        from automation.ioc_enrichment.ioc_enricher import VirusTotal
+
+        provider = VirusTotal("test-key")
+        with patch("urllib.request.urlopen", return_value=self.make_response()) as request:
+            provider.lookup("ip", "8.8.8.8")
+            provider.lookup("ip", "8.8.8.8")
+        self.assertEqual(request.call_count, 1)
+
+    def test_rate_limit_is_retried(self):
+        from email.message import Message
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        from automation.ioc_enrichment.ioc_enricher import VirusTotal
+
+        headers = Message()
+        headers["Retry-After"] = "0"
+        error = HTTPError("https://example.test", 429, "Rate limited", headers, None)
+        provider = VirusTotal("test-key")
+
+        with patch("urllib.request.urlopen",
+                   side_effect=[error, self.make_response()]) as request, \
+             patch("automation.ioc_enrichment.ioc_enricher.time.sleep"):
+            result = provider.lookup("ip", "8.8.8.8")
+
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(result["verdict"], "no_detections")
