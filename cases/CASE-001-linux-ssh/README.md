@@ -25,7 +25,7 @@ See [`evidence/README.md`](evidence/README.md) for the evidence inventory, colle
 
 - Linux command-line utilities and `journalctl`
 - Python standard library
-- MiniSOC SSH log parser
+- MiniSOC SSH log parser (16 unit tests)
 - Git for version control
 
 The public dataset was analysed using four Python scripts in the `analysis/` directory.

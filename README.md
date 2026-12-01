@@ -34,7 +34,7 @@ Case verdicts will be based on collected evidence rather than predetermined assu
 The portfolio contains six completed investigations across Linux, Windows, phishing, network traffic, and SIEM-style alert analysis. CASE-001 through CASE-006 are complete.
 
 ### 2. MiniSOC
-A lightweight Python-based Linux log collection and analysis module using structured storage and basic detection logic.
+A lightweight Python SSH log parser with 16 unit tests. Additional collection, detection, and storage components are planned.
 
 ### 3. IOC Enrichment
 Indicator research and enrichment are documented where relevant within individual investigations.

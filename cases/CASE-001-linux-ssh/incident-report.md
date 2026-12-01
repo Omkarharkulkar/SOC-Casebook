@@ -115,7 +115,7 @@ The original dataset CSV and archive are retained locally and excluded from the 
 | Tool | Purpose |
 |---|---|
 | Python dataset analysis scripts | Public honeypot dataset analysis |
-| MiniSOC SSH parser | Parsing SSH authentication records |
+| MiniSOC SSH parser | Parsing SSH authentication records; 16 unit tests |
 | Python unit tests | Testing parser behaviour |
 | Linux `grep`, `journalctl` and other command-line utilities | Reviewing and filtering lab logs |
 
@@ -278,6 +278,8 @@ The external destination recorded in the dataset is `8[.]210[.]252[.]89:60147`. 
 | T1105 | Ingress Tool Transfer | The command attempted to retrieve a file from an external host. |
 
 These mappings describe the observed behavior. They do not confirm that the file transfer or execution succeeded.
+
+Technique IDs checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
 
 #### Analysis
 
@@ -471,7 +473,7 @@ This threshold is a proposed starting point, not a validated detection rule. It 
 - The authentication evidence file was filtered using grep and does not contain every SSH-related journal event.
 - The authentication parser recognized all 21 lines in the filtered authentication evidence file.
 - The parser supports ISO-format and classic syslog timestamps. However, successful timestamp parsing does not mean every journal event format is supported.
-- When tested against the broader SSH journal, the parser recognized 54 of 71 lines and left 17 unrecognized. Recognized events include PAM authentication failures, PAM session open/close events and SSH server-listening messages. The remaining lines are outside the parser's current event coverage.
+- When tested against the broader SSH journal, the parser recognized 54 of 71 lines and left 17 unrecognized. The 17 unrecognized lines comprise 12 systemd SSH service lifecycle messages (Starting/Started ssh.service) and five systemd boot markers. These records are outside the parser's current SSH event coverage.
 - The parser's output from the authentication file and journal should not be combined without deduplication because both sources contain overlapping events.
 - Journal timestamps without a year or timezone cannot be reliably converted to UTC without additional context.
 - The logs do not establish user intent.

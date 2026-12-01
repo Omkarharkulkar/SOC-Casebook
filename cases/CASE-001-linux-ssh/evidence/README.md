@@ -140,7 +140,7 @@ Parser results for `ssh-auth-events.txt`:
 
 The zero unrecognized count applies only to this filtered evidence file. It does not mean that every possible OpenSSH log format is supported.
 
-The broader SSH journal contains 71 lines, of which 54 are recognized by the current parser and 17 remain unrecognized. The authentication log and journal overlap, so their parser counts must not be added together without deduplication. Classic syslog timestamps are preserved without assuming a year or timezone.
+The broader SSH journal contains 71 lines, of which 54 are recognized by the current parser and 17 remain unrecognized. Review of those 17 lines identified 12 systemd SSH service lifecycle messages (Starting/Started ssh.service) and five systemd boot markers. These records are outside the parser's current SSH event coverage. The authentication log and journal overlap, so their parser counts must not be added together without deduplication. Classic syslog timestamps are preserved without assuming a year or timezone.
 
 The public honeypot CSV was analysed separately using read-only Python scripts.
 
