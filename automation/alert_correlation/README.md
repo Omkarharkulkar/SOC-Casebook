@@ -10,30 +10,23 @@ This is a basic SOC L1 investigation aid. Correlation does not confirm malicious
 
 - Correlates alerts sharing a hostname or username.
 - Configurable time window (default: 30 minutes).
-- Supports transitive relationships between alerts.
+- Supports transitive relationships.
 - Handles ISO timestamps, including UTC offsets.
 - Keeps alerts with missing or invalid timestamps uncorrelated.
 - Validates input and reports correlated groups separately.
 
 ## Usage
 
-```python
-from automation.alert_correlation.correlate import correlate_alerts
 
-result = correlate_alerts(alerts, window_minutes=30)
-print(result)
-```
 
 ## Output
 
-The result includes:
+-
+-
+-
+-
 
-- `time_window_minutes`
-- `correlated_groups`
-- `uncorrelated_alerts`
-- `total_alerts`
-
-Each correlated group includes a group ID, alert count, hostnames, users, alerts, and a `correlation_review_required` status.
+Each correlated group includes a group ID, alert count, hostnames, users, alerts, and a review-required status.
 
 ## Limitations
 
@@ -44,8 +37,4 @@ Each correlated group includes a group ID, alert count, hostnames, users, alerts
 
 ## Testing
 
-Run the project test suite:
-
-```bash
-python3 -m unittest discover -s tests -v
-```
+Run .
