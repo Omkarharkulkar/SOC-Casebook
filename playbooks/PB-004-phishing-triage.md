@@ -1,4 +1,4 @@
-# Phishing Email Triage — Quick Playbook
+# PB-004: Phishing Email Triage
 
 ## 1. Preserve
 - Preserve the original email and relevant metadata.
