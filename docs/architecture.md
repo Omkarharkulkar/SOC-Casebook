@@ -12,7 +12,11 @@ The architecture separates investigation evidence and findings from reusable too
 
 ```text
 SOC-Casebook/
+├── .github/
+│   └── workflows/
+│       └── python-tests.yml
 ├── automation/
+│   ├── README.md
 │   ├── ioc_enrichment/
 │   │   ├── ioc_enricher.py
 │   │   └── README.md
@@ -21,6 +25,7 @@ SOC-Casebook/
 │       ├── __init__.py
 │       └── README.md
 ├── cases/
+│   ├── README.md
 │   ├── CASE-001-linux-ssh/
 │   ├── CASE-002-windows-process/
 │   ├── CASE-003-legitimate-admin/
@@ -29,9 +34,14 @@ SOC-Casebook/
 │   └── CASE-006-web-server-compromise/
 ├── docs/
 │   ├── architecture.md
-│   └── incident-report-template.md
+│   ├── incident-report-template.md
+│   ├── investigation-methodology.md
+│   ├── ioc-enrichment.md
+│   └── tools.md
 ├── minisoc/
+│   ├── README.md
 │   └── normalizer/
+│       ├── __init__.py
 │       └── ssh_parser.py
 ├── playbooks/
 │   ├── PB-001-ssh-authentication-investigation.md
@@ -46,8 +56,11 @@ SOC-Casebook/
 │   ├── SUPP-001-synthetic-windows-events/
 │   └── SUPP-002-synthetic-phishing-tutorial/
 ├── tests/
-│   └── test_ssh_parser.py
+│   ├── test_ioc_enrichment.py
+│   ├── test_ssh_parser.py
+│   └── test_windows_process_analyzer.py
 └── README.md
+```
 ```
 
 Individual case directories contain their own investigation reports, evidence references, analysis outputs, and case-specific supporting scripts where applicable.

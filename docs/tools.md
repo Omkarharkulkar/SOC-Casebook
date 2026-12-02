@@ -13,7 +13,7 @@ This document describes the main tools and their roles in the project.
 | Technology | Purpose |
 |---|---|
 | Ubuntu Linux | Linux-based investigation environment and Python development |
-| Kali Linux | Network-analysis lab environment |
+| Kali Linux | SSH client and source environment used in CASE-001 |
 | Windows event data | Investigation of Windows process and security activity |
 | Virtual machines | Isolated environments for controlled lab exercises |
 
@@ -152,7 +152,6 @@ Refer to `automation/ioc_enrichment/README.md` for supported functionality and l
 | Git | Version control and change tracking |
 | GitHub | Repository hosting and project publication |
 
-SQLite is also used for structured data storage or analysis where applicable.
 
 ## 6. SIEM Technology
 
@@ -173,7 +172,7 @@ Therefore, this project should not be interpreted as demonstrating a deployed Sp
 | CASE-001 | Linux authentication logs, Python SSH parser, Linux utilities |
 | CASE-002 | Windows event data, Hayabusa, process-event analysis |
 | CASE-003 | Windows EVTX data and event-log analysis |
-| CASE-004 | Email headers, EML files, Python analysis and IOC enrichment |
+| CASE-004 | Email headers, EML files and email analysis |
 | CASE-005 | Wireshark, TShark, PCAP analysis and protocol correlation |
 | CASE-006 | Exported web-server and host telemetry, Python analysis |
 

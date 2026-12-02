@@ -28,3 +28,16 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run CASE-004 analyzer tests
+        working-directory: cases/CASE-004-phishing/analysis
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify evidence checksums
+        shell: bash
+        run: |
+          find cases supplementary -type f \\( -name SHA256SUMS -o -name SOURCE-SHA256SUMS \\) -print0 |
+            while IFS= read -r -d '' manifest; do
+              echo "Checking $manifest"
+              (cd "$(dirname "$manifest")" && sha256sum --ignore-missing -c "$(basename "$manifest")")
+            done

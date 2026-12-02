@@ -192,14 +192,14 @@ The raw re-analysis timeline contains detailed process metadata and is retained 
 
 ### ATT&CK Context
 
-The detection rule includes references to:
+The detection rule includes the following MITRE ATT&CK references:
 
 - T1059 — Command and Scripting Interpreter (Execution)
 - T1202 — Indirect Command Execution (Stealth)
 
-Technique IDs checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+These are technique mappings supplied by the detection rule. The available event records do not independently establish the full execution procedure or confirm that either technique was deliberately used by an adversary.
 
-These are mappings included in the detection rule. They provide technique context but do not independently establish that a specific adversary procedure occurred in this sample.
+Technique IDs checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
 
 ## 7. Impact Assessment
 

@@ -32,6 +32,22 @@ The investigations cover Linux authentication, Windows process activity, adminis
 
 **Case verdicts are based on collected evidence rather than predetermined assumptions.** Confirmed observations are distinguished from hypotheses and unresolved questions.
 
+### Case Outcomes and Key Tools
+
+| Case | Investigation | Verdict / assessment | Severity / priority | Key tools |
+|---|---|---|---|---|
+| CASE-001 | Part A — Ubuntu lab | Inconclusive; no confirmed attack | Informational | Python, MiniSOC SSH parser, Linux CLI |
+| CASE-001 | Part B — Public honeypot | True Positive for suspicious activity; payload retrieval and execution unconfirmed | Medium | Python, MiniSOC SSH parser |
+| CASE-002 | Part A — Local Windows PC | Collection validated; no alert generated and no incident verdict required | Informational | Windows Security Event Logs, Hayabusa |
+| CASE-002 | Part B — Public Sysmon sample | True Positive for the rule match; real-world impact remains inconclusive | Medium | Sysmon EVTX, Hayabusa |
+| CASE-003 | Windows administrative activity | Expected administrative activity; no malicious activity established; background events unresolved | Informational | Hayabusa, Event ID 4688, PowerShell |
+| CASE-004 | Part A — Google notification | Authentic notification; reported authorization recognized by account holder | Informational | Python standard library, EML/header inspection, SHA-256 |
+| CASE-004 | Part B — Public phishing sample | High-confidence phishing attempt; no victim interaction or compromise established | Medium | Python standard library, EML/header inspection, SHA-256 |
+| CASE-005 | Network traffic | Suspicious remote service execution and lateral movement; recommended for L2 validation | High priority | TShark 4.2.2 |
+| CASE-006 | Web-server telemetry | Confirmed web-server compromise; escalation for incident response | High priority | Python 3, Linux CLI, BOTS v1 Sysmon telemetry |
+
+These assessments reflect the available evidence. A True Positive detection or suspicious activity finding does not automatically establish successful compromise or real-world impact.
+
 ## Investigation Highlights
 
 ### CASE-001 — Linux SSH Authentication
@@ -91,17 +107,22 @@ A lightweight Python SSH log parser supporting the portfolio's Linux authenticat
 
 It is a supporting project component, not a full SOC platform or SIEM replacement.
 
-### 3. Case-related Automation
+### 3. Supporting Python Utilities
 
-Reusable Python tools support selected investigation tasks:
+The repository includes independently reusable Python utilities developed to support selected analysis tasks. Their inclusion does not mean they were used in the completed case investigations; each case report identifies the tools actually used.
 
-- **Windows Process Analyzer:** Analyzes selected Windows Event ID 4688 process-creation records.
+- **Windows Process Analyzer:** Processes selected Windows Event ID 4688 records.
 - **IOC Enrichment:** Normalizes indicators and supports optional passive VirusTotal lookups.
 - **Case-specific scripts:** Perform focused parsing, profiling, and analysis within their respective case directories.
 
 ### 4. Investigation Documentation
 
 The repository includes incident reports, evidence registers, manifests, analysis notes, timelines, playbooks, and supporting documentation.
+
+Detailed project documentation:
+
+- [Investigation Methodology](docs/investigation-methodology.md) — Describes the investigation lifecycle, evidence handling, analysis, assessment, and escalation approach.
+- [IOC Enrichment](docs/ioc-enrichment.md) — Documents the IOC enrichment utility, supported indicators, enrichment functionality, and limitations.
 
 ## Tools and Technologies
 
@@ -114,7 +135,7 @@ Tools were selected according to each investigation.
 | Windows telemetry | Windows Event Logs, EVTX, Sysmon |
 | Detection analysis | Hayabusa |
 | Network analysis | Wireshark, TShark |
-| Data handling | CSV, SQLite |
+| Data handling | CSV |
 | Development and version control | Git, GitHub |
 
 Splunk was evaluated for CASE-006 but was not deployed. The case uses selected exported BOTS v1 telemetry and Python-based analysis; no Splunk deployment or SPL-based investigation is claimed.
@@ -151,7 +172,12 @@ Private information, credentials, and sensitive artifacts are sanitized or exclu
 
 ```text
 SOC-Casebook/
-├── automation/       # Reusable investigation tools
+├── .github/
+│   └── workflows/
+│       └── python-tests.yml
+├── automation/
+│   ├── ioc_enrichment/
+│   └── windows_process_analyzer/
 ├── cases/
 │   ├── CASE-001-linux-ssh/
 │   ├── CASE-002-windows-process/
@@ -159,15 +185,25 @@ SOC-Casebook/
 │   ├── CASE-004-phishing/
 │   ├── CASE-005-network-traffic/
 │   └── CASE-006-web-server-compromise/
+├── docs/
+│   ├── architecture.md
+│   ├── incident-report-template.md
+│   ├── investigation-methodology.md
+│   ├── ioc-enrichment.md
+│   └── tools.md
+├── minisoc/
+│   └── normalizer/
 ├── playbooks/
-│   ├── PB-001-ssh-authentication-investigation.md
-│   ├── PB-002-ftp-process-investigation.md
-│   ├── PB-003-benign-admin-discovery.md
-│   ├── PB-004-phishing-triage.md
-│   ├── PB-005-remote-service-execution-smb.md
-│   ├── PB-006-web-server-compromise.md
-│   ├── TEMPLATE.md
-│   └── README.md
+│   ├── PB-001 through PB-006
+│   ├── README.md
+│   └── TEMPLATE.md
+├── supplementary/
+│   ├── SUPP-001-synthetic-windows-events/
+│   └── SUPP-002-synthetic-phishing-tutorial/
+├── tests/
+│   ├── test_ioc_enrichment.py
+│   ├── test_ssh_parser.py
+│   └── test_windows_process_analyzer.py
 └── README.md
 ```
 
@@ -179,6 +215,28 @@ SOC-Casebook/
 - **Documentation:** Case reports, evidence records, analysis notes, and playbook library.
 
 The project is maintained as a defensive cybersecurity learning and portfolio resource. Findings are limited to the evidence and telemetry available in each investigation.
+
+## How to Verify
+
+Run the unit tests from the repository root:
+
+```bash
+python -m unittest discover -s tests
+```
+
+To verify evidence and analysis files against their checksum manifests, run:
+
+```bash
+find cases supplementary -type f \( -name SHA256SUMS -o -name SOURCE-SHA256SUMS \) -execdir sha256sum -c {} \;
+```
+
+The checksum command checks each manifest from its own directory. Some raw datasets and private evidence are excluded from the repository, so a fresh clone may not contain every file referenced by every manifest. A missing file should be treated as unavailable evidence, not as a checksum mismatch.
+
+## AI Assistance
+
+AI tools were used as supporting aids for documentation, code review, and troubleshooting. Investigation scoping, evidence collection and review, interpretation of findings, and final assessment decisions were performed by the project author.
+
+Custom-built components include the MiniSOC SSH parser, Python automation utilities, and case-specific analysis scripts. The repository also uses established third-party tools; individual case reports identify the tools actually used in each investigation.
 
 ## Disclaimer
 
