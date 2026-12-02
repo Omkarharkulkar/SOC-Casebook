@@ -8,11 +8,12 @@ It is separate from CASE-003, which focuses on controlled administrative activit
 
 ## Dataset
 
-The supplied dataset contains:
+The dataset contains 623 event records across two event tables:
 
 - 443 host events
 - 180 directory events
-- 623 total event records
+
+Four additional CSV files provide account, computer, domain-controller and event-type reference information. These lookup tables are used to enrich the selected investigation timeline.
 
 The analysis selects events relevant to administrative activity, process creation, account events, and other security-relevant activity.
 
