@@ -4,14 +4,14 @@ This directory contains six practical playbooks covering common SOC L1 investiga
 
 ## Playbook Catalogue
 
-| ID | Playbook | Investigation area | Related case |
+| ID | Playbook | Investigation area | Related case | Version | Status |
 |---|---|---|---|
-| PB-001 | [SSH Authentication Investigation](PB-001-ssh-authentication-investigation.md) | Linux authentication activity, suspicious login patterns and post-login review | CASE-001 |
-| PB-002 | [FTP-Related Process Activity Investigation](PB-002-ftp-process-investigation.md) | Windows process alerts and FTP-related activity | CASE-002 |
-| PB-003 | [Benign Admin Discovery and False-Positive Closure](PB-003-benign-admin-discovery.md) | Windows administrative commands and false-positive assessment | CASE-003 |
-| PB-004 | [Phishing Email Triage](PB-004-phishing-triage.md) | Email authenticity, phishing indicators and recipient impact | CASE-004 |
-| PB-005 | [Remote Service Execution over SMB](PB-005-remote-service-execution-smb.md) | SMB file operations and remote service-control activity | CASE-005 |
-| PB-006 | [Web-server Compromise Investigation](PB-006-web-server-compromise.md) | Web-server activity, process execution and possible compromise | CASE-006 |
+| PB-001 | [SSH Authentication Investigation](PB-001-ssh-authentication-investigation.md) | Linux authentication activity, suspicious login patterns and post-login review | CASE-001  1.1 | Draft — review pending |
+| PB-002 | [FTP-Related Process Activity Investigation](PB-002-ftp-process-investigation.md) | Windows process alerts and FTP-related activity | CASE-002  — | Pending standardization |
+| PB-003 | [Benign Admin Discovery and False-Positive Closure](PB-003-benign-admin-discovery.md) | Windows administrative commands and false-positive assessment | CASE-003  1.0 | Initial release |
+| PB-004 | [Phishing Email Triage](PB-004-phishing-triage.md) | Email authenticity, phishing indicators and recipient impact | CASE-004  — | Pending standardization |
+| PB-005 | [Remote Service Execution over SMB](PB-005-remote-service-execution-smb.md) | SMB file operations and remote service-control activity | CASE-005  1.0 | Initial release |
+| PB-006 | [Web-server Compromise Investigation](PB-006-web-server-compromise.md) | Web-server activity, process execution and possible compromise | CASE-006  — | Pending standardization |
 
 ## Common Investigation Principles
 

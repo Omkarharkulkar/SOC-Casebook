@@ -3,13 +3,13 @@
 | Field | Value |
 |---|---|
 | Playbook ID | PB-001 |
-| Version | 1.0 |
-| Status | Draft — review pending |
+| Version | 1.1 |
+| Status | Reviewed |
 | Related Case | CASE-001 — SSH Authentication and Honeypot Investigation |
 | Category | Linux / SSH |
 | Intended Audience | SOC L1 |
 | Owner | SOC-Casebook |
-| Last Reviewed | 1 December 2026 |
+| Last Reviewed | 2 December 2026 |
 
 ## 1. Purpose and Scope
 
@@ -156,6 +156,14 @@ To identify distinct usernames appearing in failed-password records:
 
 These commands provide an initial summary. Review the original records before drawing conclusions.
 
+For structured event parsing, run:
+
+```bash
+python3 minisoc/normalizer/ssh_parser.py /var/log/auth.log
+```
+
+The parser recognizes selected Ubuntu/OpenSSH formats. It summarizes events; it does not detect attacks or determine whether activity is malicious. Review the original records and investigate unrecognized lines. Unit tests: `tests/test_ssh_parser.py`.
+
 ### Step 3 — Review Login History
 
 Review successful login history:
@@ -292,6 +300,8 @@ Common false positives include:
 
 Validate these explanations with the relevant system owner or administrator.
 
+Review available shell history, process accounting, system logs and relevant network records where authorised. Correlate activity with the suspicious login time and account. Remember that shell history may be incomplete and is not proof of every command executed.
+
 ### Step 9 — Passive IOC Context
 
 Where permitted, perform passive reputation or ownership lookups on relevant source IP addresses.
@@ -308,6 +318,14 @@ Record:
 A result of "not found" does not mean an address is clean. Reputation data is supporting context, not proof of malicious activity.
 
 Do not actively probe an unfamiliar external system as part of routine L1 triage.
+
+For passive IOC enrichment, create a text file with one indicator per line and run:
+
+```bash
+python3 automation/ioc_enrichment/ioc_enricher.py ssh-iocs.txt
+```
+
+Without `VIRUSTOTAL_API_KEY`, the tool only validates and normalizes indicators. With an authorized API key, it can query VirusTotal. Default output: `ioc-enrichment.json`. Do not submit confidential indicators without authorization. Reputation results are supporting context, not proof.
 
 ## 6. Evidence to Preserve
 
@@ -441,9 +459,8 @@ These are candidate mappings for investigation and detection design. Do not appl
 |---|---|---|
 | T1110 | Brute Force | Evidence supports repeated credential-guessing behaviour |
 | T1110.001 | Password Guessing | Evidence supports attempts to guess account passwords |
-| T1110.002 | Password Cracking | Evidence supports password-hash cracking activity |
-| T1110.003 | Password Spraying | Evidence supports a small set of passwords tried across multiple accounts |
-| T1110.004 | Credential Stuffing | Evidence supports use of previously exposed username/password pairs |
+| T1110.003 | Password Spraying | Multiple accounts show a pattern consistent with password spraying; authentication logs alone may not establish the password strategy |
+| T1110.004 | Credential Stuffing | Activity is consistent with use of previously exposed credential pairs; SSH authentication logs alone cannot prove the credentials came from an external breach |
 | T1078 | Valid Accounts | Evidence supports abuse of valid account credentials |
 | T1021.004 | Remote Services: SSH | SSH is used for remote access or lateral movement in the observed behaviour |
 | T1098.004 | Account Manipulation: SSH Authorized Keys | Evidence supports unauthorised SSH authorised-key modification |
@@ -473,5 +490,6 @@ See:
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 1 December 2026 | Initial operational draft based on CASE-001 review and subsequent playbook improvements |
+| 1.1 | 2 December 2026 | Added parser and IOC enrichment guidance; corrected ATT&CK mappings |
 
 **Review status:** Pending technical review and repository validation.
