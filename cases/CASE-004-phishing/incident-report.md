@@ -48,6 +48,8 @@ No links were visited and no attachments were executed. The destination's page c
 |---|---|---|
 | E-004-A-01 | Original Google security alert | Private: `~/case004-private/Security alert.eml` |
 | E-004-A-02 | Sanitized Google security alert derivative | `evidence/control-google-security-alert-sanitized.eml` |
+| E-004-A-03 | Part A email header analysis | `analysis/header-analysis.csv` |
+| E-004-A-04 | Part A indicator inventory | `analysis/indicator-inventory.csv` |
 | E-004-B-01 | Original Phishing Pot email sample | Retained outside the repository; see `evidence/part-b/README.md` |
 | E-004-B-02 | Structured Part B analysis output | `analysis/part-b-analysis.json` |
 | E-004-B-03 | Defanged Part B indicator inventory | `analysis/part-b-indicators.csv` |
@@ -416,4 +418,4 @@ The investigations demonstrate the importance of separating email authenticity, 
 - Phishing Pot dataset licence information: CC BY-NC 4.0, as recorded in `evidence/part-b/README.md`.
 - MITRE ATT&CK: T1566 and T1566.002, version 20 as recorded in the Part B analysis.
 - Analysis tools: Python 3 standard library, local command-line inspection and SHA-256.
-- Related playbook: [`playbooks/phishing-triage.md`](../../playbooks/phishing-triage.md)
+- Related playbook: [`playbooks/PB-004-phishing-triage.md`](../../playbooks/PB-004-phishing-triage.md)

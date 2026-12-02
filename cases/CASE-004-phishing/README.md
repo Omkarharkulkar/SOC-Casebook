@@ -25,7 +25,6 @@ See [incident-report.md](incident-report.md) for the consolidated investigation,
 - `analysis/header-analysis.csv` — Header analysis
 - `analysis/indicator-inventory.csv` — Indicator inventory
 - `analysis/tests/test_analyze_email.py` — Analyzer tests
-- `analysis/part-a-log-assessment.md` — Pointer to the canonical report and Part A technical notes
 
 ## Evidence
 
@@ -37,4 +36,4 @@ Original emails are retained outside the repository.
 
 ## Playbook
 
-See [Phishing Email Triage — Quick Playbook](../../playbooks/phishing-triage.md).
+See [Phishing Email Triage — Quick Playbook](../../playbooks/PB-004-phishing-triage.md).

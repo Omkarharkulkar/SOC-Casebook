@@ -1,21 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-CASE_REL="cases/CASE-006-web-server-compromise"
+CASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$CASE_DIR"
 
-cd "$REPO_ROOT"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
 
-find "$CASE_REL" -type f \
-  ! -name 'SHA256SUMS' \
-  ! -name '*.csv.gz' \
-  ! -name '*.gz' \
-  ! -name '*.evtx' \
-  ! -name '*.pcap' \
-  ! -name '*.pcapng' \
-  ! -name '*.cap' \
-  -print |
-  LC_ALL=C sort |
-  xargs -r sha256sum > "$CASE_REL/SHA256SUMS"
+find . -type f \
+  ! -path "./SHA256SUMS" \
+  ! -path "./analysis/output/*" \
+  ! -name ".gitkeep" \
+  ! -name "*.csv.gz" \
+  ! -name "*.gz" \
+  ! -name "*.evtx" \
+  ! -name "*.pcap" \
+  ! -name "*.pcapng" \
+  ! -name "*.cap" \
+  ! -path "*/__pycache__/*" \
+  ! -name "*.pyc" -print0 |
+  LC_ALL=C sort -z |
+  xargs -0 -r sha256sum > "$tmp"
 
-sha256sum -c "$CASE_REL/SHA256SUMS"
+mv "$tmp" SHA256SUMS
+trap - EXIT
+echo "Updated CASE-006 SHA256SUMS."
+sha256sum -c SHA256SUMS

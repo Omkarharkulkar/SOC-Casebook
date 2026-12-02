@@ -260,7 +260,7 @@ For a production alert with similar characteristics, a SOC analyst should:
 
 The investigation checklist is documented in:
 
-`../../playbooks/ftp-process-investigation.md`
+`../../playbooks/PB-002-ftp-process-investigation.md`
 
 ## 10. Detection Improvements
 

@@ -2,7 +2,6 @@
 0145581b077a9a4492002fd3efc9d4a56d7cb8afb116e156503127d565aeefed  ./analysis/enrichment-results.csv
 cadf7f07d58cf1aa9d54b84fc1eb8a84e822545672c9f07d8f21aa2c45bea2d0  ./analysis/header-analysis.csv
 b96f151893060fadeadaab236b58b31b451b42b53df2f3f5b723213d678a8cdf  ./analysis/indicator-inventory.csv
-e86a7b1d3c77d7d0ad7bddd05de5b79eab7b55fe9b2a944d9e98acd8726108ff  ./analysis/part-a-log-assessment.md
 c045bf66e4ee19db23848d9daf4f42409830c7321befcff31868b5072913be71  ./analysis/part-b-analysis.json
 7dc30b51b1747280d9cb95ef4df77551e49c8bef4bb1ac27b2c6b927cccbe3c2  ./analysis/part-b-indicators.csv
 7a001f04e2c60f4d9337a92e747203a575e099436054e37513d6103be2654857  ./analysis/README.md
@@ -12,5 +11,5 @@ fffb1e5b7834d8aff0cd92348354dc7d4906657259afa8dca9a87e52fb1b8868  ./evidence/con
 11bc1b2e5cfe187643ddac27ea23965952425b029b7425f55e8350e38439b7f3  ./evidence/part-b/README.md
 c31141186ced2caecd7cd5efa426fc6c401841b09a2307f57326582113c6e3d7  ./evidence/README-part-a.md
 7cf40a1c53888fe0a22ec4df1b80279ba1232e0fa6543fedc45d607fe325073f  ./.gitignore
-f352c705b6529fe6a0b7c764b527f00c30572cdd9355ea389abcc0cacd6c51a2  ./incident-report.md
-ae4b9b34bb128abcb7c806528bf10be229ff591054e8aac47ef5d0d32227bd09  ./README.md
+24b1850164ec1bd02fb1f7ab81812be0169a5f11dd9566c9544a84cedb89dce1  ./incident-report.md
+af98b78631b263b16626dc82b8a826ae213fd517bcc5d09a7c96dcb46de87982  ./README.md

@@ -489,6 +489,8 @@ This threshold is a proposed starting point, not a validated detection rule. It 
 
 ## 13. References
 
+- [PB-001 — SSH Authentication Investigation](../../playbooks/PB-001-ssh-authentication-investigation.md)
+
 1. Boiko, Viktor and Niiakyi, Oleksandr. *A 6-Month Dataset of SSH Botnet Interactions and Command Payloads*. Zenodo, Record ID 19731615.
 2. Ubuntu 24.04.5 LTS SSH authentication logs and systemd journal collected from the controlled lab.
 3. OpenSSH server authentication and session records.

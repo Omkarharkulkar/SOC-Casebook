@@ -28,7 +28,12 @@ See [`evidence/README.md`](evidence/README.md) for the evidence inventory, colle
 - MiniSOC SSH log parser (16 unit tests)
 - Git for version control
 
-The public dataset was analysed using four Python scripts in the `analysis/` directory.
+The public dataset was analysed using four Python scripts in the `analysis/` directory:
+
+- `01_dataset_summary.py` — Dataset structure and initial summary.
+- `02_login_and_session_summary.py` — Login and session activity.
+- `03_command_event_review.py` — Recorded command-event review.
+- `04_session_correlation.py` — Session-level correlation.
 
 ## Investigation Status
 
@@ -46,3 +51,7 @@ The lab and public dataset findings are assessed separately because they represe
 - Recorded command activity does not prove that a download or execution succeeded.
 
 See [`incident-report.md`](incident-report.md) for the full investigation, findings, verdicts, and recommended actions.
+
+## Related Playbook
+
+[PB-001 — SSH Authentication Investigation](../../playbooks/PB-001-ssh-authentication-investigation.md)

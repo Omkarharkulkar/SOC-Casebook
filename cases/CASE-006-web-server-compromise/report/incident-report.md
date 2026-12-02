@@ -336,6 +336,8 @@ for incident response.**
 
 ## References
 
+- [PB-006 — Web-server compromise investigation](../../../playbooks/PB-006-web-server-compromise.md)
+
 - **Dataset:** Splunk Boss of the SOC (BOTS) v1, selected CSV-by-sourcetype
   exports. Source location and CC0 licence information are documented in
   [`evidence/source-register.md`](../evidence/source-register.md).

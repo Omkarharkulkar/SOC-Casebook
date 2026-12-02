@@ -26,6 +26,8 @@ Selected BOTS v1 CSV-by-sourcetype exports:
 Raw exports and focused extracts remain in private local storage and are
 not committed to this repository.
 
+Generated CSV files in `analysis/output/` also remain private and are not committed to the repository.
+
 ## Tools and Approach
 
 - Python 3 — CSV, gzip, JSON parsing and analysis.
