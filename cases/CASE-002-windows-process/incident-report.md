@@ -99,8 +99,6 @@ The Hayabusa timeline timestamps and Sysmon `UtcTime` values are retained as sep
 - `analysis/timeline.csv` — Hayabusa timeline with PID and ParentPID columns added after initial analysis.
 - `analysis/process-tree.csv` — four unique process events with process and parent-process details.
 - `analysis/log-metrics.csv` — original EVTX processing metrics.
-- `analysis/rerun-2026-11-15/timeline-public.csv` — sanitised dated re-analysis timeline.
-- `analysis/rerun-2026-11-15/log-metrics.csv` — dated re-analysis metrics.
 
 ### Integrity and Provenance Records
 

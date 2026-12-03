@@ -41,6 +41,8 @@ Splunk BOTS v1 dataset:
 - Sysmon operational events, primarily process creation and network
   connection events.
 
+The targeted Stream HTTP review selected 20,882 events associated with source 40.80.148.42, site imreallynotbatman.com and destination 192.168.250.70. The review covered request methods, paths, parameters, scanner indicators, vulnerability-testing patterns and response codes.
+
 The analysis focused on activity involving the web server at
 `192.168.250.70`, particularly on 10 August 2016.
 

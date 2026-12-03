@@ -30,7 +30,6 @@ The sanitized derivative has been modified and reserialized. Its DKIM signature 
 
 The account holder's recognition of the authorization is retrospective user confirmation, not independent forensic verification.
 
-Legacy synthetic exercises are retained separately under `supplementary/SUPP-002/`.
 
 ## Sanitizer scope
 

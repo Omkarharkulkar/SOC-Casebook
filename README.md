@@ -199,7 +199,6 @@ SOC-Casebook/
 │   └── TEMPLATE.md
 ├── supplementary/
 │   ├── SUPP-001-synthetic-windows-events/
-│   └── SUPP-002-synthetic-phishing-tutorial/
 ├── tests/
 │   ├── test_ioc_enrichment.py
 │   ├── test_ssh_parser.py

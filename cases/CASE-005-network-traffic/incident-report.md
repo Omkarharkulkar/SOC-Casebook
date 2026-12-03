@@ -94,7 +94,7 @@ This discrepancy remains unresolved. The local file was retained and analyzed us
 | Evidence ID | Description | Repository path / location |
 |---|---|---|
 | E-001 | Original Part B PCAP | `~/case005-private/netmetria-multi-behavior-scenario.pcap` (private; excluded from Git) |
-| E-002 | Part B dataset acquisition and handling notes | `evidence/part-b/README.md`; `analysis/part-b/source-register.md` |
+| E-002 | Part B dataset acquisition and handling notes | `evidence/part-b/README.md` |
 | E-003 | Part A DNS response timing and answer observations | `analysis/part-a/dns-observations.csv` |
 | E-004 | Part B SCM operation extraction | `analysis/part-b/scm-operations.csv` |
 | E-005 | Part B SMB CREATE/WRITE correlation | `analysis/part-b/smb-create-write.csv` |

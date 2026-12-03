@@ -92,7 +92,6 @@ Private source material is handled separately from public repository evidence. S
 
 ## Synthetic training material
 
-### SUPP-002 — Synthetic phishing tutorial
 
 - Contains two fictional `.eml` training examples.
 - The files were not authored by the project maintainer.

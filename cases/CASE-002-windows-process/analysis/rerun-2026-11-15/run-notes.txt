@@ -35,3 +35,16 @@ The raw timeline contains detailed process metadata and is retained locally.
 Limitation:
 The exact ruleset revision used during the original analysis was not recorded.
 This re-analysis uses the pinned rules repository commit listed above.
+
+## Duplicate output comparison
+
+The rerun outputs below were byte-identical to their original analysis
+counterparts. SHA-256 comparisons:
+
+- `rerun-2026-11-15/log-metrics.csv` = `analysis/log-metrics.csv`:
+  `c8633ef1afe003b901a68f447b287a7105ad0999166222148047391a614d247c`
+- `rerun-2026-11-15/timeline-public.csv` = `analysis/timeline.csv`:
+  `6c041760e9690726f49f7533812f67d7792c2e5340dcf87a3016564143dd6d89`
+
+The duplicate rerun CSVs were removed; the original analysis outputs remain
+the retained copies.

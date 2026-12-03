@@ -55,7 +55,7 @@ Command output was not retained in the public evidence package.
 | File | Purpose |
 |---|---|
 | `evidence/collection-methodology.md` | Collection environment, method and limitations |
-| `evidence/collection-checklist.md` | Collection and review checklist |
+| `evidence/collection-methodology.md` | Collection and review checklist |
 | `evidence/policy-before.txt` | Audit and Security log baseline |
 | `evidence/ground-truth-log.csv` | Retrospective command reference; individual timestamps are unverified |
 | `analysis/ground-truth-comparison.csv` | Comparison of process events with the executed commands |

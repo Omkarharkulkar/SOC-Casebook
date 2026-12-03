@@ -279,7 +279,7 @@ The five concurrent background events remain unresolved as to their underlying p
 | Evidence ID | File or reference | Purpose / handling |
 |---|---|---|
 | E-01 | `evidence/collection-methodology.md` | Collection environment, method and limitations |
-| E-02 | `evidence/collection-checklist.md` | Collection and review checklist |
+| E-02 | `evidence/collection-methodology.md` | Collection and review checklist |
 | E-03 | `evidence/policy-before.txt` | Audit and Security log baseline |
 | E-04 | `evidence/ground-truth-log.csv` | Retrospectively reconstructed command reference; individual timestamps are unverified |
 | E-05 | `analysis/ground-truth-comparison.csv` | Event-to-command comparison |

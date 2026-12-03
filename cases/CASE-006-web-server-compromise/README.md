@@ -62,8 +62,6 @@ undetermined.
 - `evidence/manifest.csv` — evidence inventory.
 - `analysis/initial-profile.txt` — initial profiling output.
 - `analysis/methodology.md` — investigation workflow.
-- `analysis/targeted-analysis.md` — targeted HTTP and Sysmon findings.
-- `analysis/findings.md` — finding summary and evidence assessment.
 - `analysis/timeline.csv` — selected UTC event timeline.
 - [Incident report](report/incident-report.md) — final incident report.
 - [PB-006 Web-server compromise playbook](../../playbooks/PB-006-web-server-compromise.md) — L1 investigation workflow.

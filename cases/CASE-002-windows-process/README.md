@@ -56,8 +56,6 @@ The detection matched Sysmon Event ID 1, Record ID 16513.
 | `analysis/timeline.csv` | Hayabusa timeline with PID and ParentPID columns added after initial analysis |
 | `analysis/log-metrics.csv` | Original event-log metrics |
 | `analysis/SHA256SUMS` | Original analysis integrity manifest |
-| `analysis/rerun-2026-11-15/timeline-public.csv` | Sanitised dated re-analysis timeline |
-| `analysis/rerun-2026-11-15/log-metrics.csv` | Dated re-analysis metrics |
 | `analysis/rerun-2026-11-15/run-notes.txt` | Re-analysis tool and rule provenance |
 | `analysis/rerun-2026-11-15/SHA256SUMS` | Dated re-analysis integrity manifest |
 | `../../playbooks/PB-002-ftp-process-investigation.md` | SOC L1 investigation checklist |

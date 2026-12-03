@@ -54,7 +54,6 @@ SOC-Casebook/
 │   └── TEMPLATE.md
 ├── supplementary/
 │   ├── SUPP-001-synthetic-windows-events/
-│   └── SUPP-002-synthetic-phishing-tutorial/
 ├── tests/
 │   ├── test_ioc_enrichment.py
 │   ├── test_ssh_parser.py
@@ -131,7 +130,6 @@ The `supplementary/` directory contains supporting datasets and tutorials that c
 | Resource | Purpose |
 |---|---|
 | SUPP-001 | Synthetic Windows event material |
-| SUPP-002 | Synthetic phishing tutorial with benign and suspicious email samples |
 
 Supplementary resources are learning and testing material; they are not counted as primary investigation cases.
 
