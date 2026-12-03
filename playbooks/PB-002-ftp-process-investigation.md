@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Playbook ID | PB-002 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Final |
 | Related Case | CASE-002 |
 | Category | Windows process investigation |
@@ -285,6 +285,8 @@ Keep each conclusion limited to what the evidence establishes.
 
 Do not claim data theft, malware delivery or system compromise without supporting evidence.
 
+- Project tool reference: `docs/tools.md`.
+
 ## 4. False-Positive Considerations
 
 FTP-related process activity can be legitimate.
@@ -351,6 +353,8 @@ Avoid collecting unrelated personal or business data. Store sensitive evidence i
 These are candidate mappings, not automatic conclusions.
 
 Do not assign a technique simply because a detection rule references it. Record only techniques supported by the available evidence.
+
+Technique IDs and names checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
 
 ## 8. Escalation Criteria
 
@@ -435,3 +439,4 @@ The case evidence and its conclusions should be interpreted separately from this
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2 December 2026 | Standardized metadata and added FTP-specific process investigation, Windows event review, false-positive guidance and ATT&CK candidate mappings. |
+| 1.1 | 3 December 2026 | Added ATT&CK Enterprise version reference. |

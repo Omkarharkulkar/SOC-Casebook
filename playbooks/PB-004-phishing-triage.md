@@ -193,6 +193,18 @@ An authentic security notification can still contain information that needs inde
 
 This approach was demonstrated in CASE-004 Part A: the security alert was assessed in its account context rather than by following links contained in the message.
 
+### False Positive: Legitimate Security Notification Resembling Phishing
+
+A genuine account-security notification may contain urgent wording, unfamiliar sign-in details or security links that resemble a phishing message. Do not classify it as phishing solely because it uses urgent language or asks the recipient to review account activity.
+
+- Validate the sender address and sending domain against the organization's known notification channels.
+- Review available SPF, DKIM and DMARC results as supporting evidence; authentication passes alone do not prove that a message is safe.
+- Check whether the notification is consistent with the account's security activity by navigating independently to the official website or application.
+- Do not follow links or open attachments merely to verify the notification.
+- If the evidence remains inconsistent or incomplete, retain a suspicious or inconclusive assessment and escalate as appropriate.
+
+CASE-004 Part A demonstrates this distinction: the Google security notification was reviewed in its account context and was not treated as phishing merely because it was a security alert.
+
 ## 4. Assessment and Decision Guide
 
 | Finding | Suggested assessment |
@@ -301,6 +313,8 @@ Mapping guidance:
 - Do not map attachment execution or credential access merely because an attachment or credential lure was present.
 - Record the specific email, URL, attachment or recipient evidence supporting the mapping.
 - ATT&CK mapping describes observed behavior; it does not replace the phishing verdict or severity assessment.
+
+Technique IDs and names checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
 
 ## 7. Severity and Confidence
 

@@ -299,6 +299,8 @@ Mapping guidance:
 - Record the event, packet or endpoint evidence supporting each mapping.
 - Do not map techniques that were not observed.
 
+Technique IDs and names checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+
 ## 9. Detection Improvement
 
 Use investigation findings to improve future detection quality and reduce false positives.
@@ -446,6 +448,11 @@ The network evidence does not independently establish successful process executi
 - MITRE ATT&CK Enterprise techniques listed in Section 8.
 
 ATT&CK mappings are investigative context and do not independently prove adversary activity.
+
+- Project tool reference: `docs/tools.md`.
+- Network analysis: Wireshark and TShark for SMB2 and DCE/RPC packet inspection; `capinfos` for capture metadata.
+- Evidence integrity: `sha256sum` for checking evidence manifests.
+- Validate network observations against available Windows Security and System event data.
 
 ## 14. Metadata and Changelog
 

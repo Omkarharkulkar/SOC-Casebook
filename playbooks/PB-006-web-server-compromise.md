@@ -236,6 +236,8 @@ Do not assign T1190 simply because a web server received suspicious requests. Do
 
 Record the observed command, event reference and reasoning for each mapping.
 
+Technique IDs and names checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+
 ## 9. Detection and Monitoring Improvements
 
 Consider the following defensive detection opportunities.
@@ -529,6 +531,11 @@ Keep the distinction between confirmed execution and unconfirmed network impact 
 - MITRE ATT&CK Enterprise: technique references should be checked against the version used in the case report.
 - Microsoft Sysmon documentation.
 - Microsoft IIS logging documentation.
+
+- Project tool reference: `docs/tools.md`.
+- Windows event and process review: Windows Security/System logs and Sysmon event data.
+- Project analysis scripts: `cases/CASE-006-web-server-compromise/scripts/profile_bots.py` and `cases/CASE-006-web-server-compromise/scripts/pivot_bots.py`.
+- Evidence integrity: `sha256sum` for checking evidence manifests.
 
 ## 17. Changelog
 

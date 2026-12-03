@@ -209,6 +209,8 @@ The following techniques may describe observed discovery activity. Map a techniq
 - Do not map techniques that were not observed.
 - Discovery activity does not by itself establish compromise or malicious intent.
 
+Technique IDs and names checked against MITRE ATT&CK Enterprise v20.1 on 1 December 2026.
+
 ## 7. Severity and Confidence Assessment
 
 Assess severity and confidence separately. Severity reflects potential impact; confidence reflects how strongly the available evidence supports the assessment.
@@ -334,6 +336,8 @@ The available evidence supported identifying known administrative activity, but 
 - Microsoft documentation: Include command line in process creation events.
 - Microsoft documentation: Event 4688 — A new process has been created.
 - MITRE ATT&CK Enterprise techniques listed in Section 6.
+
+- Project tool reference: `docs/tools.md`.
 
 ## 14. Metadata and Changelog
 
