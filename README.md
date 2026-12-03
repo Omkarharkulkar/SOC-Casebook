@@ -1,4 +1,6 @@
 # SOC-Casebook
+[![SOC-Casebook Checks](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml)
+
 ### SOC L1 Investigation & Incident Response Portfolio
 
 SOC-Casebook is a hands-on cybersecurity portfolio focused on security alert triage, evidence analysis, investigation, and incident documentation.
