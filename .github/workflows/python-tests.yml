@@ -33,6 +33,9 @@ jobs:
         working-directory: cases/CASE-004-phishing/analysis
         run: python -m unittest discover -s tests -v
 
+      - name: Check Markdown links and exposed credentials
+        run: python scripts/check_repository.py
+
       - name: Verify evidence checksums
         shell: bash
         run: |
