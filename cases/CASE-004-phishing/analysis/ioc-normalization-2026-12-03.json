@@ -1,0 +1,22 @@
+[
+  {
+    "input": "45[.]32[.]75[.]31",
+    "type": "ip",
+    "ioc": "45.32.75.31",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:05.309966+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  },
+  {
+    "input": "dete1-489991573399[.]southamerica-east1[.]run[.]app",
+    "type": "domain",
+    "ioc": "dete1-489991573399.southamerica-east1.run.app",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:05.310118+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  }
+]

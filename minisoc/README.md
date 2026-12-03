@@ -1,65 +1,103 @@
 # MiniSOC
 
-MiniSOC is a lightweight Python component developed to support the SOC-Casebook Linux authentication investigation.
-
-It provides a focused parser for common Ubuntu OpenSSH authentication and session log entries. The parser converts recognized log messages into structured events that can be used for investigation and analysis.
+MiniSOC is a lightweight Python-based supporting component for the SOC-Casebook investigations. It provides basic log normalization and SSH authentication detection capabilities.
 
 ## Features
 
-- Parses common OpenSSH authentication events.
-- Identifies successful and failed authentication attempts.
-- Extracts usernames, source IP addresses and ports.
-- Recognizes PAM authentication failures and session events.
-- Extracts SSH process IDs and hostnames.
-- Converts timezone-aware timestamps to UTC.
-- Preserves original log messages for investigation.
-- Reports recognized events and unrecognized input lines.
+- Parses selected Ubuntu OpenSSH authentication and session log entries.
+- Extracts event types, usernames, source IP addresses, ports, process IDs and timestamps where available.
+- Normalizes timezone-aware ISO timestamps to UTC.
+- Tracks recognized and unrecognized log entries.
+- Detects repeated failed SSH authentication attempts from the same source IP.
+- Provides structured event data for further investigation and analysis.
+
+## SSH Brute-Force Detection
+
+MiniSOC includes a detection rule for identifying repeated failed SSH authentication attempts.
+
+| Attribute | Value |
+|---|---|
+| Rule ID | `SSH-BRUTE-FORCE-001` |
+| Rule name | SSH repeated authentication failures |
+| Severity | High |
+| Threshold | 5 failed attempts |
+| Time window | 300 seconds (5 minutes) |
+| Grouping | Source IP address |
+| Counted events | `failed_password`, `failed_publickey` |
+
+The detector uses a rolling time window. It generates an alert when the same valid source IP reaches five failed authentication attempts within 300 seconds.
+
+Successful authentication events are not counted. Events with missing or invalid source IP addresses, missing timestamps or timezone-naive timestamps are ignored.
+
+### Usage
+
+The detector accepts normalized events returned by the SSH parser:
+
+```python
+from minisoc.normalizer.ssh_parser import parse_file
+from minisoc.detection.ssh_bruteforce import detect_ssh_brute_force
+
+events = parse_file("/path/to/auth.log")
+alerts = detect_ssh_brute_force(events)
+
+for alert in alerts:
+    print(alert)
+```
+
+The detector returns an empty list when no source IP meets the configured threshold. The default threshold and time window can be changed using the `threshold` and `window_seconds` arguments.
+
+An alert is a triage signal for further investigation. It does not independently establish malicious activity or prove that an account was compromised.
+
+## Scope and Limitations
+
+MiniSOC is a lightweight supporting component for the SOC-Casebook investigations. It is not a complete SOC platform or SIEM replacement.
+
+- Supports selected Ubuntu OpenSSH authentication and session log formats.
+- Extracts event types, usernames, source IP addresses, ports, process IDs and timestamps where available.
+- Converts timezone-aware ISO timestamps to UTC. Classic syslog timestamps do not contain timezone information and are not converted.
+- Does not parse every possible SSH, Linux authentication or system log format.
+- Unrecognized log entries are counted but are not classified.
+- Parsed events provide investigation context; they do not independently establish malicious activity.
+- Results require analyst review and correlation with other available evidence.
+- Detection results depend on the quality, completeness and timestamp consistency of the input logs.
+- The SSH detection rule identifies repeated authentication failures; it does not establish whether the activity was authorized or malicious.
 
 ## Project Structure
 
 ```text
 minisoc/
-└── normalizer/
-    └── ssh_parser.py
+├── normalizer/
+│   └── ssh_parser.py
+├── detection/
+│   └── ssh_bruteforce.py
+└── README.md
 ```
-
-## Usage
-
-Run the parser against an authorized SSH authentication log:
-
-```bash
-python3 minisoc/normalizer/ssh_parser.py /path/to/auth.log
-```
-
-The parser displays a summary containing:
-
-- Total input lines.
-- Recognized events.
-- Unrecognized lines.
-- Counts grouped by event type.
 
 ## Testing
 
-Run the SSH parser unit tests from the repository root:
+Run the complete project test suite from the repository root:
 
 ```bash
-python3 -m unittest tests.test_ssh_parser -v
+python3 -m unittest discover -s tests -v
 ```
 
-Tests cover supported authentication events, session activity, timestamp handling and unrelated log entries.
+Run the SSH detection tests separately:
 
-## Scope and Limitations
+```bash
+python3 -m unittest tests.test_ssh_bruteforce tests.test_ssh_detection -v
+```
 
-MiniSOC is a supporting investigation component, not a complete SOC platform or SIEM replacement.
-
-- Supports selected Ubuntu OpenSSH log formats.
-- Does not parse every possible authentication or system log event.
-- Classic syslog timestamps do not contain timezone information, so UTC conversion is not performed for those entries.
-- Unrecognized lines are counted but not classified.
-- Parsed events require analyst review and correlation with other evidence.
+The test suite covers supported authentication events, session activity, timestamp handling, invalid input, source IP validation, detection thresholds and time-window boundaries.
 
 ## Related Investigation
 
 **CASE-001 — Linux SSH Authentication and Honeypot Investigation**
 
-The parser supports the analysis of SSH authentication evidence documented in CASE-001.
+The parser and detection rule support the analysis of SSH authentication evidence documented in CASE-001.
+
+The tracked `ssh-auth-events.txt` evidence produced:
+
+- Parsed SSH events: 21
+- Detection alerts: 0
+
+The evidence contains only one failed-password event and therefore does not meet the five-failures-in-five-minutes threshold.

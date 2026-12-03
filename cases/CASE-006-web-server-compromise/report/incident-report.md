@@ -236,6 +236,12 @@ No ATT&CK mapping for confirmed ingress tool transfer or confirmed
 command-and-control is made because the available evidence does not
 establish those behaviors.
 
+### IOC Normalization
+
+Five indicators (three IPv4 addresses, one domain and one SHA256 hash) were processed using the SOC-Casebook IOC enrichment utility on 3 December 2026. All five were successfully normalized. Results are saved in `analysis/ioc-normalization-2026-12-03.json`.
+
+Live VirusTotal reputation lookups were not performed because an API key was unavailable. No external reputation verdict is claimed.
+
 ## Detection Opportunities
 
 Recommended defensive detections based on the observed activity:

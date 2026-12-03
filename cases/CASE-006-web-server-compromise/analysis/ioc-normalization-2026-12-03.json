@@ -1,0 +1,52 @@
+[
+  {
+    "input": "40[.]80[.]148[.]42",
+    "type": "ip",
+    "ioc": "40.80.148.42",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:11.420720+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  },
+  {
+    "input": "23[.]22[.]63[.]114",
+    "type": "ip",
+    "ioc": "23.22.63.114",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:11.420944+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  },
+  {
+    "input": "108[.]161[.]187[.]134",
+    "type": "ip",
+    "ioc": "108.161.187.134",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:11.420971+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  },
+  {
+    "input": "imreallynotbatman[.]com",
+    "type": "domain",
+    "ioc": "imreallynotbatman.com",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:11.420989+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  },
+  {
+    "input": "EC78C938D8453739CA2A370B9C275971EC46CAF6E479DE2B2D04E97CC47FA45D",
+    "type": "sha256",
+    "ioc": "ec78c938d8453739ca2a370b9c275971ec46caf6e479de2b2d04e97cc47fa45d",
+    "source": null,
+    "checked_at": "2026-12-03T12:27:11.422366+00:00",
+    "status": "unknown",
+    "verdict": "unknown",
+    "note": "No enrichment provider configured"
+  }
+]

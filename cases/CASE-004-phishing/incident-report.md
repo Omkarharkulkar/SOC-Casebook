@@ -288,6 +288,12 @@ No new scans were submitted and the URL was not visited. A missing reputation re
 
 **Enrichment documentation limitation:** The original 20 November IP row records a generic “Passive public search” source and does not preserve the exact query or a verifiable source. The 3 December follow-up records the ARIN RDAP source and the reverse-DNS command. The origin ASN remains unconfirmed because the ARIN RDAP response did not return one. The related-hostname rows record third-party URLs, but those results apply to different hostnames, not the exact destination.
 
+### IOC Normalization
+
+Two indicators were processed using the SOC-Casebook IOC enrichment utility on 3 December 2026. Both indicators were successfully normalized and saved in `analysis/ioc-normalization-2026-12-03.json`.
+
+Live VirusTotal reputation lookups were not performed because an API key was unavailable. The results therefore do not establish the reputation or safety of either indicator.
+
 ### 5.8 Indicators
 
 Defanged indicators are maintained in `analysis/part-b-indicators.csv`.
