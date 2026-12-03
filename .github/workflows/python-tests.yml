@@ -36,8 +36,15 @@ jobs:
       - name: Verify evidence checksums
         shell: bash
         run: |
-          find cases supplementary -type f \\( -name SHA256SUMS -o -name SOURCE-SHA256SUMS \\) -print0 |
+          set -euo pipefail
+
+          verify_manifests() {
             while IFS= read -r -d '' manifest; do
               echo "Checking $manifest"
-              (cd "$(dirname "$manifest")" && sha256sum --ignore-missing -c "$(basename "$manifest")")
+              (cd "$(dirname "$manifest")" &&
+                sha256sum --ignore-missing -c "$(basename "$manifest")")
             done
+          }
+
+          verify_manifests < <(find cases supplementary -type f -name SHA256SUMS -print0)
+          verify_manifests < <(find cases supplementary -type f -name SOURCE-SHA256SUMS -print0)
