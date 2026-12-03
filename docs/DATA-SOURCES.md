@@ -92,13 +92,11 @@ Private source material is handled separately from public repository evidence. S
 
 ## Synthetic training material
 
+No SUPP-002 phishing email samples are currently included in this repository.
 
-- Contains two fictional `.eml` training examples.
-- The files were not authored by the project maintainer.
-- Original source and applicable licence are currently unknown.
-- The files are retained for reference only; no ownership or redistribution rights are claimed.
-- They are not covered by the repository's MIT licence.
-- Their provenance and permitted use remain unresolved.
+The previously referenced samples were excluded because their original
+source and redistribution licence could not be established. They are not
+part of the project's evidence collection or licensed materials.
 
 ## Repository licensing
 

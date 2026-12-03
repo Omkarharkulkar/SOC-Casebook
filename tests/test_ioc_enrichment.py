@@ -97,7 +97,7 @@ class TestVirusTotalReliability(unittest.TestCase):
         from unittest.mock import patch
         from automation.ioc_enrichment.ioc_enricher import VirusTotal
 
-        provider = VirusTotal("test-key")
+        provider = VirusTotal("test-key", cache_path=f"/tmp/soc-casebook-test-{id(self)}.json")
         with patch("urllib.request.urlopen", return_value=self.make_response()) as request:
             provider.lookup("ip", "8.8.8.8")
             provider.lookup("ip", "8.8.8.8")
@@ -112,7 +112,7 @@ class TestVirusTotalReliability(unittest.TestCase):
         headers = Message()
         headers["Retry-After"] = "0"
         error = HTTPError("https://example.test", 429, "Rate limited", headers, None)
-        provider = VirusTotal("test-key")
+        provider = VirusTotal("test-key", cache_path=f"/tmp/soc-casebook-test-{id(self)}.json")
 
         with patch("urllib.request.urlopen",
                    side_effect=[error, self.make_response()]) as request, \
@@ -121,3 +121,101 @@ class TestVirusTotalReliability(unittest.TestCase):
 
         self.assertEqual(request.call_count, 2)
         self.assertEqual(result["verdict"], "no_detections")
+
+
+class TestIOCRefangingExtensions(unittest.TestCase):
+
+    def test_parenthesized_defanged_domain(self):
+        self.assertEqual(normalize_ioc("example(.)com"),
+                         ("domain", "example.com"))
+
+    def test_dot_word_defanged_domain(self):
+        self.assertEqual(normalize_ioc("example[dot]com"),
+                         ("domain", "example.com"))
+
+    def test_defanged_url_colon(self):
+        self.assertEqual(
+            normalize_ioc("hxxps[:]//example[dot]com/path"),
+            ("url", "https://example.com/path")
+        )
+
+    def test_dot_word_defanging_is_case_insensitive(self):
+        self.assertEqual(
+            normalize_ioc("example[DOT]com"),
+            ("domain", "example.com"),
+        )
+
+    def test_https_scheme_defanging_is_case_insensitive(self):
+        self.assertEqual(
+            normalize_ioc("HXXPS://example.com/path"),
+            ("url", "https://example.com/path"),
+        )
+
+
+class TestVirusTotalPersistentCache(unittest.TestCase):
+
+    def make_response(self):
+        import json
+        from unittest.mock import MagicMock
+
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = json.dumps({
+            "data": {"attributes": {
+                "last_analysis_stats": {"malicious": 0, "suspicious": 0}
+            }}
+        }).encode()
+        return response
+
+    def test_cache_survives_new_provider_instance(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from automation.ioc_enrichment.ioc_enricher import VirusTotal
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / "cache.json"
+            first = VirusTotal("test-key", cache_path=str(cache))
+            with patch("urllib.request.urlopen",
+                       return_value=self.make_response()) as request:
+                first.lookup("ip", "8.8.8.8")
+                self.assertEqual(request.call_count, 1)
+
+            second = VirusTotal("test-key", cache_path=str(cache))
+            with patch("urllib.request.urlopen") as request:
+                result = second.lookup("ip", "8.8.8.8")
+                request.assert_not_called()
+
+            self.assertEqual(result["verdict"], "no_detections")
+
+    def test_expired_cache_entry_is_not_reused(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from automation.ioc_enrichment.ioc_enricher import VirusTotal
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / "cache.json"
+            first = VirusTotal("test-key", cache_path=str(cache))
+            with patch("urllib.request.urlopen",
+                       return_value=self.make_response()):
+                first.lookup("ip", "8.8.8.8")
+
+            second = VirusTotal(
+                "test-key", cache_path=str(cache), cache_ttl=0
+            )
+            with patch("urllib.request.urlopen",
+                       return_value=self.make_response()) as request:
+                second.lookup("ip", "8.8.8.8")
+                self.assertEqual(request.call_count, 1)
+
+    def test_invalid_cache_file_is_ignored(self):
+        import tempfile
+        from pathlib import Path
+        from automation.ioc_enrichment.ioc_enricher import VirusTotal
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / "cache.json"
+            cache.write_text("not valid JSON", encoding="utf-8")
+            provider = VirusTotal("test-key", cache_path=str(cache))
+            self.assertEqual(provider.cache, {})

@@ -15,7 +15,7 @@ Normalizes common indicators of compromise and supports optional passive reputat
 - Includes response caching and retry handling.
 - Does not treat an absence of detections as proof that an indicator is benign.
 
-See [IOC Enrichment README](ioc_enrichment/README.md).
+See [IOC Enrichment documentation](../docs/ioc-enrichment.md).
 
 ### Windows Process Analyzer
 

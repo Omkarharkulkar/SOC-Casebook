@@ -33,6 +33,20 @@ The utility performs normalization before enrichment:
 - URLs have their scheme and hostname normalized.
 - URL fragments are removed.
 - File hashes are validated and converted to lowercase.
+- Original input is retained separately from the normalized indicator.
+
+### Defanged Indicator Support
+
+The utility supports common defanged formats and converts them before validation:
+
+| Defanged Format | Normalized Format |
+|---|---|
+| `example[.]com` | `example.com` |
+| `example(.)com` | `example.com` |
+| `example[dot]com` | `example.com` |
+| `hxxp://example.com` | `http://example.com` |
+| `hxxps://example.com` | `https://example.com` |
+| `hxxps[:]//example[dot]com` | `https://example.com` |
 
 URLs containing embedded username or password credentials are rejected.
 
@@ -106,6 +120,19 @@ The default delay is 16 seconds.
 
 The utility rejects delays below 15 seconds to respect its configured public API request-rate limit.
 
+### Custom Cache Location
+
+The persistent cache location can be changed using `--cache`:
+
+```bash
+python3 automation/ioc_enrichment/ioc_enricher.py iocs.txt \
+    --cache ./local-virustotal-cache.json
+```
+
+The default cache location is:
+
+`~/.cache/soc-casebook/virustotal-cache.json`
+
 ## 7. Enrichment Provider
 
 ### VirusTotal API v3
@@ -145,13 +172,30 @@ These are reputation-based classifications, not definitive incident verdicts.
 
 ## 8. Caching and Error Handling
 
-### Caching
+### Persistent Caching
 
-Successful lookups are cached in memory during the current execution.
+Successful VirusTotal lookups are stored in a local JSON cache.
 
-Repeated requests for the same normalized indicator can reuse the cached result.
+The cache provides the following behavior:
 
-The cache is not persistent between separate executions.
+- Cache entries are associated with the normalized indicator type and value.
+- Cached results remain valid for 24 hours.
+- Repeated lookups can reuse valid cached results.
+- Expired entries are not reused.
+- Only successful provider lookups are stored.
+- API keys are not written to the cache.
+
+The default cache location is:
+
+`~/.cache/soc-casebook/virustotal-cache.json`
+
+The utility creates the cache directory with restricted permissions and writes the cache file with owner-only permissions (`0600`).
+
+Cache updates use a temporary file followed by an atomic replacement to reduce the risk of incomplete cache files.
+
+Cache read or write errors are ignored so that cache problems do not prevent an otherwise valid provider lookup.
+
+The cache is local to the environment where the utility runs. Users should protect it and avoid committing it to the repository.
 
 ### Retry Handling
 
@@ -210,7 +254,8 @@ Before submitting indicators to an external service:
 - Confirm that external enrichment is authorized.
 - Do not submit confidential or internal indicators without approval.
 - Protect API keys and local environment variables.
-- Avoid committing sensitive input files or enrichment results.
+- Protect the local cache file and its contents.
+- Avoid committing sensitive input files, cache files, or enrichment results.
 - Review external service terms and data-handling practices.
 
 The utility performs passive reputation lookups. Its results should be treated as external intelligence signals rather than proof of compromise.
@@ -222,7 +267,7 @@ The utility performs passive reputation lookups. Its results should be treated a
 - Live enrichment requires a valid API key and network connectivity.
 - API rate limits may delay processing.
 - Provider errors or unavailable analysis results can produce incomplete information.
-- The in-memory cache does not persist between runs.
+- Cached results may be up to 24 hours old.
 - Reputation information may be incomplete, outdated, or inconsistent.
 - A malicious or suspicious reputation result does not independently establish malicious activity in the investigated environment.
 - A lack of detections does not establish that an indicator is safe.
@@ -231,17 +276,17 @@ Analysts must correlate enrichment results with original evidence and investigat
 
 ## 12. Testing
 
-The utility's README documents the following test command:
+Run the project test suite from the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-Tests should cover indicator normalization, invalid input handling, provider responses, error handling, and enrichment behavior.
+IOC enrichment tests cover indicator normalization, defanged input handling, invalid input, provider responses, error handling, retry behavior, and persistent cache behavior.
 
 ## 13. Related Documentation
 
-- `automation/ioc_enrichment/README.md`
+- `automation/README.md`
 - `automation/ioc_enrichment/ioc_enricher.py`
 - `docs/investigation-methodology.md`
 - `docs/incident-report-template.md`

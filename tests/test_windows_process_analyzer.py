@@ -2,6 +2,7 @@ import unittest
 
 from automation.windows_process_analyzer.analyzer import (
     analyze_process_events,
+    load_process_events_csv,
 )
 
 
@@ -138,6 +139,136 @@ class TestWindowsProcessAnalyzer(unittest.TestCase):
 
     def test_empty_events(self):
         self.assertEqual(analyze_process_events([]), [])
+
+
+    def test_service_parent_cmd_execution_detected(self):
+        event = self.make_event(
+            process=r"C:\Windows\System32\cmd.exe",
+            command=r'cmd.exe /Q /c whoami > C:\Windows\Temp\svc.out 2>&1',
+            parent=r"C:\Windows\System32\services.exe",
+        )
+        findings = analyze_process_events([event])
+        names = [item["name"] for item in findings[0]["indicators"]]
+
+        self.assertIn("service_parent_cmd_execution", names)
+        self.assertIn("whoami", names)
+
+    def test_service_parent_without_cmd_child_not_detected(self):
+        event = self.make_event(
+            process=r"C:\Windows\System32\notepad.exe",
+            command="notepad.exe",
+            parent=r"C:\Windows\System32\services.exe",
+        )
+        self.assertEqual(analyze_process_events([event]), [])
+
+    def test_csv_loader_maps_case003_columns(self):
+        import os
+        import tempfile
+        from automation.windows_process_analyzer.analyzer import (
+            load_process_events_csv,
+        )
+
+        content = (
+            "timestamp,event_id,process,parent_process,command_line,"
+            "account_ref\n"
+            '2026-11-16 11:22:05,4688,cmd.exe,services.exe,'
+            '"cmd.exe /Q /c whoami",HOST-ACCOUNT-01\n'
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", encoding="utf-8",
+            delete=False
+        ) as handle:
+            handle.write(content)
+            path = handle.name
+
+        try:
+            events = load_process_events_csv(path)
+            findings = analyze_process_events(events)
+            self.assertEqual(len(events), 1)
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["user"], "HOST-ACCOUNT-01")
+        finally:
+            os.unlink(path)
+
+
+    def test_sysmon_timeline_csv_loader(self):
+        import os
+        import tempfile
+
+        content = (
+            "Timestamp,EventID,Computer,Details\n"
+            '"2026-11-15 22:50:31.183 +05:30",1,IEWIN7,'
+            '"Cmdline: python winpwnage.py -u execute ¦ '
+            'Proc: C:\\Python27\\python.exe ¦ '
+            'User: IEWIN7\\IEUser ¦ '
+            'ParentCmdline: C:\\Windows\\System32\\cmd.exe"\n'
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", encoding="utf-8",
+            delete=False
+        ) as handle:
+            handle.write(content)
+            path = handle.name
+
+        try:
+            events = load_process_events_csv(path)
+            self.assertEqual(events[0]["event_id"], 1)
+            self.assertEqual(
+                events[0]["event_data"]["CommandLine"],
+                "python winpwnage.py -u execute",
+            )
+            self.assertEqual(
+                events[0]["event_data"]["ParentProcessName"],
+                r"C:\Windows\System32\cmd.exe",
+            )
+            self.assertEqual(analyze_process_events(events), [])
+        finally:
+            os.unlink(path)
+
+    def test_case002_4688_csv_loader(self):
+        import os
+        import tempfile
+
+        content = (
+            "Timestamp,EventID,RecordID,ProcessName,ParentProcess,"
+            "NewProcessID,CreatorProcessID\n"
+            "2026-11-13 11:34:26,4688,1934540,"
+            "WmiPrvSE.exe,svchost.exe,0x2860,0x504\n"
+        )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", encoding="utf-8",
+            delete=False
+        ) as handle:
+            handle.write(content)
+            path = handle.name
+
+        try:
+            events = load_process_events_csv(path)
+            self.assertEqual(events[0]["event_id"], 4688)
+            self.assertEqual(
+                events[0]["event_data"]["ProcessName"], "WmiPrvSE.exe"
+            )
+            self.assertEqual(
+                events[0]["event_data"]["ParentProcessName"], "svchost.exe"
+            )
+            self.assertEqual(events[0]["event_data"]["CommandLine"], "")
+        finally:
+            os.unlink(path)
+
+    def test_service_parent_finding_preserves_full_command_line(self):
+        command = (
+            r'cmd.exe /Q /c whoami > C:\Windows\Temp\svc.out 2>&1'
+        )
+        event = self.make_event(
+            process=r"C:\Windows\System32\cmd.exe",
+            command=command,
+            parent=r"C:\Windows\System32\services.exe",
+        )
+        finding = analyze_process_events([event])[0]
+        self.assertEqual(finding["command_line"], command)
 
 
 if __name__ == "__main__":

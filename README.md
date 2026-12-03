@@ -226,7 +226,7 @@ python -m unittest discover -s tests
 To verify evidence and analysis files against their checksum manifests, run:
 
 ```bash
-find cases supplementary -type f \( -name SHA256SUMS -o -name SOURCE-SHA256SUMS \) -execdir sha256sum -c {} \;
+find cases supplementary -type f \( -name SHA256SUMS -o -name SOURCE-SHA256SUMS \) -execdir sha256sum --ignore-missing -c {} \;
 ```
 
 The checksum command checks each manifest from its own directory. Some raw datasets and private evidence are excluded from the repository, so a fresh clone may not contain every file referenced by every manifest. A missing file should be treated as unavailable evidence, not as a checksum mismatch.

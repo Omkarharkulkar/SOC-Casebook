@@ -269,11 +269,13 @@ The destination was not visited. Its page content, redirects and functionality r
 
 ### 5.7 Passive enrichment
 
-Lookup date recorded in the existing enrichment file: 20 November 2026.
+The original enrichment records are dated 20 November 2026. A follow-up registry and reverse-DNS check was performed on 3 December 2026 and is recorded separately in `analysis/enrichment-results.csv`.
 
 | Indicator | Result | Assessment |
 |---|---|---|
-| Connecting IP `45[.]32[.]75[.]31` | Exact ASN, registry ownership and PTR not confirmed | Unknown |
+| Connecting IP `45[.]32[.]75[.]31` — registry | ARIN RDAP identifies `VULTR-ARIN` / Vultr.com as the registered network contact for `45.32.74.0/23` | Hosting provider identified; operator not established |
+| Connecting IP `45[.]32[.]75[.]31` — origin ASN | No origin ASN returned in the ARIN RDAP response | Unconfirmed |
+| Connecting IP `45[.]32[.]75[.]31` — reverse DNS | PTR: `45.32.75.31.vultrusercontent.com` | Resolves to a Vultr hostname; does not identify the operator |
 | Exact destination hostname | No exact-match reputation result confirmed | Unknown |
 | Related Cloud Run hostnames | Reports describe phishing activity on similar hostnames sharing the numeric identifier and region | Context only; not the exact hostname |
 | Attribution | No operator attribution established | Not established |
@@ -284,7 +286,7 @@ Reports for other hostnames are context only and are not transferred to this ind
 
 No new scans were submitted and the URL was not visited. A missing reputation record is treated as unknown, not clean.
 
-**Enrichment documentation limitation:** The existing CSV records a generic “Passive public search” source for the IP lookup and does not preserve the exact query or a verifiable source for that row. Exact IP registry ownership, ASN and PTR therefore remain unconfirmed. The related-hostname rows record third-party URLs, but those results apply to different hostnames, not the exact destination.
+**Enrichment documentation limitation:** The original 20 November IP row records a generic “Passive public search” source and does not preserve the exact query or a verifiable source. The 3 December follow-up records the ARIN RDAP source and the reverse-DNS command. The origin ASN remains unconfirmed because the ARIN RDAP response did not return one. The related-hostname rows record third-party URLs, but those results apply to different hostnames, not the exact destination.
 
 ### 5.8 Indicators
 
@@ -397,7 +399,7 @@ The detection ideas in Part B are recommendations only; no production detection 
 
 - The destination was not visited.
 - No independent exact-hostname reputation match was confirmed.
-- IP ownership, ASN and reverse DNS were not confirmed.
+- ARIN RDAP identifies Vultr.com as the registered network contact for the connecting IP's range; reverse DNS resolves to a Vultr hostname. The origin ASN and infrastructure operator remain unconfirmed.
 - No campaign attribution was established.
 - No recipient interaction or compromise was established.
 - The dataset is not statistically representative of all phishing emails.

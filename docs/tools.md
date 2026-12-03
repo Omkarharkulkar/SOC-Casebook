@@ -139,7 +139,7 @@ Purpose:
 
 Enrichment results are supporting information, not proof that an indicator is malicious.
 
-Refer to `automation/ioc_enrichment/README.md` for supported functionality and limitations.
+Refer to `docs/ioc-enrichment.md` for supported functionality and limitations.
 
 ## 5. Data and Evidence Utilities
 
