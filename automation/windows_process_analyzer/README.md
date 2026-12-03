@@ -13,6 +13,8 @@ A lightweight Python utility that reviews normalized Windows Security Process Cr
   - MSHTA
   - Rundll32
   - Regsvr32
+- Selected discovery commands (`whoami`, `auditpol`, `systeminfo`)
+- The specific `ftp.exe` parent to `cmd.exe` child relationship
 - Extracts process name, command line, parent process, user, and computer.
 - Preserves original event details in findings.
 - Provides analyst review notes.
@@ -53,7 +55,7 @@ for finding in findings:
 
 ## Detection Approach
 
-The analyzer searches process names and command lines for selected executable names.
+The analyzer searches process names and command lines for selected executable names. It also checks the specific `ftp.exe` parent to `cmd.exe` child relationship using process and parent-process fields.
 
 A matching executable produces a medium-severity review finding containing the original event and investigation context.
 
@@ -62,7 +64,7 @@ A matching executable produces a medium-severity review finding containing the o
 - Accepts normalized event dictionaries, not raw EVTX files.
 - Only processes Event ID 4688.
 - The indicator list is a small curated starter set.
-- Legitimate administrative activity may trigger findings.
+- Legitimate administrative activity, including discovery commands, may trigger findings and must be assessed in context.
 - Event ID 4688 does not always contain command-line information; availability depends on audit configuration.
 - A matching process name does not establish malicious activity.
 

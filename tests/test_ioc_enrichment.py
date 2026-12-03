@@ -19,6 +19,33 @@ class TestIOCEnrichment(unittest.TestCase):
             ("url", "https://example.com/path")
         )
 
+    def test_defanged_domain(self):
+        self.assertEqual(
+            normalize_ioc("example[.]com"),
+            ("domain", "example.com"),
+        )
+
+    def test_defanged_https_url(self):
+        self.assertEqual(
+            normalize_ioc("hxxps://example[.]com/login"),
+            ("url", "https://example.com/login"),
+        )
+
+    def test_defanged_http_scheme_is_case_insensitive(self):
+        self.assertEqual(
+            normalize_ioc("HXXP://example.com/path"),
+            ("url", "http://example.com/path"),
+        )
+
+    def test_original_defanged_input_is_preserved(self):
+        original = "hxxps://example[.]com/path"
+        result = enrich(original)
+        self.assertEqual(result["input"], original)
+        self.assertEqual(result["ioc"], "https://example.com/path")
+
+    def test_malformed_url_is_invalid(self):
+        self.assertEqual(enrich("http://[")["status"], "invalid")
+
     def test_hash_types(self):
         for length, expected in [(32, "md5"), (40, "sha1"), (64, "sha256")]:
             self.assertEqual(normalize_ioc("A" * length)[0], expected)

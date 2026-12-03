@@ -13,7 +13,16 @@ SUSPICIOUS_INDICATORS = {
     "mshta": "MSHTA execution requires review.",
     "rundll32": "Rundll32 execution requires review.",
     "regsvr32": "Regsvr32 execution requires review.",
+    "whoami": "Account or privilege discovery command requires review.",
+    "auditpol": "Audit policy query or change requires review.",
+    "systeminfo": "System information discovery command requires review.",
 }
+
+
+def _basename(path):
+    """Return a Windows executable basename from either slash style."""
+    return re.split(r"[\\/]", path)[-1].casefold()
+
 
 
 def analyze_process_events(events):
@@ -72,6 +81,16 @@ def analyze_process_events(events):
                 searchable,
             )
         ]
+
+        # Review this specific parent-child relationship.
+        if (
+            _basename(parent_process) == "ftp.exe"
+            and _basename(process_name) == "cmd.exe"
+        ):
+            matched.append((
+                "ftp_parent_cmd_child",
+                "Command shell launched by FTP client requires review.",
+            ))
 
         if not matched:
             continue

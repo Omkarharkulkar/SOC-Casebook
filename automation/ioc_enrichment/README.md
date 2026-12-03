@@ -6,6 +6,7 @@ A Python tool for normalizing and enriching common indicators of compromise.
 - IPv4 and IPv6 addresses
 - Domains
 - HTTP and HTTPS URLs
+- Defanged URL schemes (`hxxp://`, `hxxps://`) and `[.]` separators
 - MD5, SHA1 and SHA256 hashes
 
 ## Requirements
@@ -28,3 +29,10 @@ Do not submit confidential or internal indicators to third-party services unless
 
 ## Tests
     python3 -m unittest discover -s tests -v
+
+## Normalization notes
+
+Supported defanged schemes and `[.]` separators are normalized for lookup.
+The JSON `input` field retains the original submitted value, while `ioc`
+contains the normalized value. Normalization does not establish that an
+indicator is malicious.

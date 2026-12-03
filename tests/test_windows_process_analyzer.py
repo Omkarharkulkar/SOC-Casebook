@@ -83,6 +83,51 @@ class TestWindowsProcessAnalyzer(unittest.TestCase):
         self.assertEqual(finding["computer"], "WS-01")
         self.assertEqual(finding["parent_process"], "explorer.exe")
 
+    def test_ftp_parent_cmd_child_detected(self):
+        event = self.make_event(
+            process=r"C:\Windows\System32\cmd.exe",
+            command="cmd.exe",
+            parent=r"C:\Windows\System32\ftp.exe",
+        )
+        findings = analyze_process_events([event])
+        self.assertEqual(len(findings), 1)
+        self.assertIn(
+            "ftp_parent_cmd_child",
+            [item["name"] for item in findings[0]["indicators"]],
+        )
+
+    def test_ftp_parent_other_child_not_detected_by_pair_rule(self):
+        event = self.make_event(
+            process=r"C:\Windows\System32\notepad.exe",
+            command="notepad.exe",
+            parent="ftp.exe",
+        )
+        self.assertEqual(analyze_process_events([event]), [])
+
+    def test_other_parent_cmd_child_not_detected_by_pair_rule(self):
+        event = self.make_event(
+            process=r"C:\Windows\System32\cmd.exe",
+            command="cmd.exe",
+            parent="explorer.exe",
+        )
+        self.assertEqual(analyze_process_events([event]), [])
+
+    def test_discovery_commands_detected(self):
+        for command in ("whoami.exe /all", "auditpol.exe /get",
+                        "systeminfo.exe"):
+            with self.subTest(command=command):
+                event = self.make_event(command=command)
+                self.assertEqual(len(analyze_process_events([event])), 1)
+
+    def test_discovery_command_finding_remains_review_only(self):
+        event = self.make_event(command="whoami.exe /all")
+        finding = analyze_process_events([event])[0]
+        self.assertEqual(finding["severity"], "medium")
+        self.assertIn(
+            "does not establish malicious activity",
+            finding["analyst_note"],
+        )
+
     def test_invalid_input_list(self):
         with self.assertRaises(ValueError):
             analyze_process_events("invalid")

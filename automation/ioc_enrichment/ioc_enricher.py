@@ -18,8 +18,16 @@ from datetime import datetime, timezone
 HASH_LENGTHS = {32: "md5", 40: "sha1", 64: "sha256"}
 
 
-def normalize_ioc(value):
+def refang_ioc(value):
+    """Normalize common defanged URL schemes and domain separators."""
     value = value.strip()
+    value = re.sub(r"^hxxps://", "https://", value, flags=re.IGNORECASE)
+    value = re.sub(r"^hxxp://", "http://", value, flags=re.IGNORECASE)
+    return value.replace("[.]", ".")
+
+
+def normalize_ioc(value):
+    value = refang_ioc(value)
     if not value:
         raise ValueError("Empty IOC")
 
@@ -32,19 +40,20 @@ def normalize_ioc(value):
         pass
 
     if "://" in value:
-        parsed = urllib.parse.urlsplit(value)
+        try:
+            parsed = urllib.parse.urlsplit(value)
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError("Invalid URL format or port") from exc
         if parsed.scheme.lower() not in ("http", "https"):
             raise ValueError("Only HTTP and HTTPS URLs are supported")
-        if not parsed.hostname or parsed.username or parsed.password:
+        if not hostname or parsed.username or parsed.password:
             raise ValueError("Invalid URL or embedded credentials")
-        try:
-            parsed.port
-        except ValueError as exc:
-            raise ValueError("Invalid URL port") from exc
-        host = parsed.hostname.encode("idna").decode("ascii").lower()
+        host = hostname.encode("idna").decode("ascii").lower()
         netloc = f"[{host}]" if ":" in host else host
-        if parsed.port:
-            netloc += f":{parsed.port}"
+        if port:
+            netloc += f":{port}"
         normalized = urllib.parse.urlunsplit((
             parsed.scheme.lower(), netloc, parsed.path or "/", parsed.query, ""
         ))
