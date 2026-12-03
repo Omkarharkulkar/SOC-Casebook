@@ -1,5 +1,5 @@
 # SOC-Casebook
-[![SOC-Casebook Checks](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml)
+[![SOC-Casebook Checks](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml/badge.svg?branch=main&label=SOC-Casebook%20Checks)](https://github.com/Omkarharkulkar/SOC-Casebook/actions/workflows/python-tests.yml)
 
 ### SOC L1 Investigation & Incident Response Portfolio
 
